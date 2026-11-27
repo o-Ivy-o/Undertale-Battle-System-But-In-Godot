@@ -1,77 +1,50 @@
 extends Node
+#written with help from https://docs.godotengine.org/en/stable/tutorials/io/saving_games.html
 
-const savepath = "user://save.ini"
-var MusicVol = Global.MusicVol
-var Border = Global.border
-var BattleTheme = Global.BattleTheme
-var Name = Global.PlayerName
-var skipintro = Global.SetName
+const path = "user://save0.ut"
 
-
-func _process(_delta: float) -> void:
-	MusicVol = Global.MusicVol
-	Border = Global.border
-	BattleTheme = Global.BattleTheme
-	Name = Global.PlayerName
-	skipintro = Global.SetName
-
-
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	print("attempting to load")
-	load_save()
-
+	save_game()
+	load_game()
 
 func save():
-	
-	var settings = {
-		"Name" = Name,
-		"Volume" = MusicVol,
-		"Border" = Border,
-		"Theme" = BattleTheme,
-		"SkipIntro" = skipintro,
-		"Watched" = Global.watchedintro
+	var save_dict = {
+		name = Global.PlayerName,
+		border = Global.border,
+		theme = Global.BattleTheme,
+		intro = Global.watchedintro,
+		volume = Global.MusicVol,
+		named = Global.SetName
 	}
-	
-	var jsonsetting = JSON.stringify(settings)
-	
-	var save = FileAccess.open(savepath,FileAccess.WRITE)
-	save.store_string(jsonsetting)
-	save.close()
-	print(jsonsetting)
+	return save_dict
 
-func load_save():
-	if FileAccess.file_exists(savepath):
-		var save = FileAccess.open(savepath,FileAccess.READ)
-		var loadsave = save.get_line()
-		save.close()
+func save_game():
+	var file = FileAccess.open(path,FileAccess.WRITE)
+	
+	var data = save()
+	
+	var json_string = JSON.stringify(data)
+	
+	file.store_line(json_string)
+
+func load_game():
+	if not FileAccess.file_exists(path):
+		return
+	
+	var file = FileAccess.open(path,FileAccess.READ)
+	while file.get_position() < file.get_length():
+		var json_string = file.get_line()
 		
 		var json = JSON.new()
 		
-		var parsesave = json.parse(loadsave)
-		if not parsesave == OK:
-			print("error while parsing save")
-			return
+		var parse_result = json.parse(json_string)
+		if not parse_result == OK:
+			continue
 		
-		var loadeddata = json.data
-		
-		if loadeddata.Border > Global.GlobalMaxBorder or loadeddata.Border < 0:
-			loadeddata.Border = 0
-		if loadeddata.Volume > 2:
-			loadeddata.Volume = 2
-		elif loadeddata.Volume < 0:
-			loadeddata.Volume = 0
-		#if loadedsettings.t > Global.MaxBattleTheme:
-			#loadedsettings.t = Global.MaxBattleTheme
-		var savetype = ["Volume","Border","Theme","Name","SkipIntro","Watched"]
-		for i in savetype:
-			if not loadeddata.has(i):
-				return
-		Global.MusicVol = loadeddata.Volume
-		Global.border = loadeddata.Border
-		Global.BattleTheme = loadeddata.Theme
-		Global.PlayerName = loadeddata.Name
-		Global.SetName = loadeddata.SkipIntro
-		Global.watchedintro = loadeddata.Watched
-	else:
-		print("nosave")
+		var save = json.data
+		Global.PlayerName = save.name
+		Global.border = save.border
+		Global.BattleTheme = save.theme
+		Global.watchedintro = save.intro
+		Global.MusicVol = save.volume
+		Global.SetName = save.named

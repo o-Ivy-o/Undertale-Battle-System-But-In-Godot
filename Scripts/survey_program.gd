@@ -55,8 +55,6 @@ func _on_type_timeout() -> void:
 		
 	if $Text.visible_characters < totalchar:
 		$Text.visible_characters += 1
-		#AudioHandler.snd_txtivy.pitch_scale = randf_range(0.85, 1.15)
-		#AudioHandler.snd_txtivy.play()
 		
 	if $Text.visible_characters >= totalchar:
 		$Type.stop()
@@ -66,7 +64,7 @@ func _on_transition_animation_finished(anim_name: StringName) -> void:
 		$Transition.stop()
 		get_tree().change_scene_to_file("res://Scenes/Main.tscn")
 		AudioHandler.audio_anotherhim.stop()
-		SaveManager.save()
+		SaveManager.save_game()
 	elif anim_name == "FriskAppear" and curtxtp == 1:
 		$Transition.play("FriskIdle")
 		$Text.visible = false

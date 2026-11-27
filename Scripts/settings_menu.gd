@@ -16,7 +16,7 @@ func _process(_delta: float) -> void:
 		AudioHandler.settingsmenu.stop()
 		await get_tree().create_timer(.1).timeout
 		get_tree().change_scene_to_file("res://Scenes/intro.tscn")
-		SaveManager.save()
+		SaveManager.save_game()
 	$Exit.label_settings.font_color = Color(Color.WHITE)
 	$MusicVol.label_settings.font_color = Color(Color.WHITE)
 	$Border.label_settings.font_color = Color(Color.WHITE)
@@ -49,7 +49,7 @@ https://soundcloud.com/aarctoid"
 			cmi = false
 			adjst = true
 		else:
-			SaveManager.save()
+			SaveManager.save_game()
 			cmi = false
 			AudioHandler.snd_select.play()
 			hide()

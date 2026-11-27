@@ -43,8 +43,6 @@ func _process(_delta: float) -> void:
 			$IDK.text = "      What a coincidence."
 		"FLOWEY":
 			$IDK.text = "    I ALREADY CHOSE THAT NAME!"
-		"IVY":
-			$IDK.text = "    Hi Ivy, im also Ivy"
 	for i in Letters:
 		i.modulate = Color(Color.WHITE)
 		
@@ -186,7 +184,7 @@ func _process(_delta: float) -> void:
 			Global.SetName = true
 			$".".visible = false
 			await get_tree().create_timer(.1).timeout
-			SaveManager.save()
+			SaveManager.save_game()
 		else:
 			AudioHandler.snd_cantselect.play()
 		
