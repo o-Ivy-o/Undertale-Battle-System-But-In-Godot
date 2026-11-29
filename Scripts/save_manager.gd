@@ -4,17 +4,20 @@ extends Node
 const path = "user://save0.ut"
 
 func _ready() -> void:
-	save_game()
 	load_game()
 
 func save():
+	if Global.Fun == 0:
+		Global.Fun = randi_range(1,99)
 	var save_dict = {
 		name = Global.PlayerName,
 		border = Global.border,
 		theme = Global.BattleTheme,
 		intro = Global.watchedintro,
 		volume = Global.MusicVol,
-		named = Global.SetName
+		named = Global.SetName,
+		love = Global.PlayerLove,
+		fun = Global.Fun,
 	}
 	return save_dict
 
@@ -41,10 +44,22 @@ func load_game():
 		if not parse_result == OK:
 			continue
 		
-		var save = json.data
-		Global.PlayerName = save.name
-		Global.border = save.border
-		Global.BattleTheme = save.theme
-		Global.watchedintro = save.intro
-		Global.MusicVol = save.volume
-		Global.SetName = save.named
+		var data = json.data
+		if data.has("name"):
+			Global.PlayerName = data.name
+		if data.has("border"):
+			Global.border = data.border
+		if data.has("theme"):
+			Global.BattleTheme = data.theme
+		if data.has("intro"):
+			Global.watchedintro = data.intro
+		if data.has("volume"):
+			Global.MusicVol = data.volume
+		if data.has("named"):
+			Global.SetName = data.named
+		if data.has("love"):
+			Global.PlayerLove = data.love
+		if data.has("fun"):
+			Global.Fun = data.fun
+		else:
+			save_game()

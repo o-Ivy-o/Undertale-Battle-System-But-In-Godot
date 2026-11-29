@@ -18,6 +18,7 @@
 script = ExtResource("1_08uxl")
 
 [node name="None" type="Sprite2D" parent="." unique_id=1105800038]
+visible = false
 position = Vector2(240, 135)
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("2_4vx3b")
@@ -52,7 +53,6 @@ texture = ExtResource("4_08uxl")
 metadata/BorderName = "Waterfall"
 
 [node name="Hotland" type="Sprite2D" parent="." unique_id=142709867]
-visible = false
 position = Vector2(240, 135)
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("5_jmgox")

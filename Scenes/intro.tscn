@@ -1,6 +1,5 @@
 [gd_scene format=3 uid="uid://ckanv0j8fvp0c"]
 
-[ext_resource type="PackedScene" uid="uid://ct7163kke0s6c" path="res://Scenes/Border.tscn" id="1_duh1u"]
 [ext_resource type="Script" uid="uid://br00i68166ct0" path="res://Scripts/intro.gd" id="1_et3xt"]
 [ext_resource type="Texture2D" uid="uid://c7mpxscg223xc" path="res://Assets/Sprites/Introx1.png" id="2_alxvg"]
 [ext_resource type="Texture2D" uid="uid://cl3ovycm4rvgu" path="res://Assets/Sprites/Introx2.png" id="3_pgam6"]
@@ -745,8 +744,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_et3xt")
-
-[node name="Control" parent="." unique_id=2123590375 instance=ExtResource("1_duh1u")]
 
 [node name="Images" type="Control" parent="." unique_id=1028345490]
 anchors_preset = 0

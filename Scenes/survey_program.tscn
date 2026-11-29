@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://c8h25xxntbc3h" path="res://Scripts/survey_program.gd" id="1_re3vj"]
 [ext_resource type="PackedScene" uid="uid://btdfg1fqdrmh3" path="res://Scenes/Main.tscn" id="2_4r2l8"]
 [ext_resource type="FontFile" uid="uid://bfcv1dehw42d3" path="res://Assets/Fonts/DeterminationMonoWebRegular-Z5oq.ttf" id="2_r3uro"]
-[ext_resource type="PackedScene" uid="uid://ct7163kke0s6c" path="res://Scenes/Border.tscn" id="5_j4ylw"]
 [ext_resource type="Script" uid="uid://1iwxsj2s0hx1" path="res://Scripts/naming_screen.gd" id="6_4r2l8"]
 [ext_resource type="Texture2D" uid="uid://7r0hf6fpfreh" path="res://Assets/Sprites/WhiteTransition.png" id="6_vlqoj"]
 [ext_resource type="Texture2D" uid="uid://d1phpcd2f5dm3" path="res://Assets/Sprites/FRIH.png" id="7_mdy8p"]
@@ -467,8 +466,6 @@ scroll_active = false
 
 [node name="Type" type="Timer" parent="." unique_id=1542099698]
 wait_time = 0.1
-
-[node name="Control" parent="." unique_id=2123590375 instance=ExtResource("5_j4ylw")]
 
 [node name="Light" type="Sprite2D" parent="." unique_id=699835871]
 modulate = Color(1, 1, 1, 0)

@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://b5mpsqsnrtrb0"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+
+[node name="StaticBody2D" type="StaticBody2D" unique_id=1454561831]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1426966872]
+shape = SubResource("RectangleShape2D_g4v7s")

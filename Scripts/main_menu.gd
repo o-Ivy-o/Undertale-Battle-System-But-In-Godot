@@ -36,7 +36,11 @@ func _process(_delta: float) -> void:
 				$"../DogCheck".show()
 				$".".hide()
 				cnmi = false
-				if OS.is_debug_build():
+				if Global.Fun == 66:
+					Global.Fun = 1
+					get_tree().change_scene_to_file("res://Scenes/rm_egg.tscn")
+					SaveManager.save_game()
+				else:
 					get_tree().change_scene_to_file("res://Scenes/battle_system.tscn")
 			1:
 				AudioHandler.snd_select.play()

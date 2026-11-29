@@ -25,7 +25,6 @@ extends Node
 @onready var mus_options_summer: AudioStreamPlayer = $Music/MusOptionsSummer
 @onready var mus_options_winter: AudioStreamPlayer = $Music/MusOptionsWinter
 @onready var menu: AudioStreamPlayer = $Music/Menu
-@onready var battle: AudioStreamPlayer = $BattleThemes/Battle
 @onready var mus_battle_1: AudioStreamPlayer = $BattleThemes/MusBattle1
 @onready var polite_buster_by_alice: AudioStreamPlayer = $"BattleThemes/Polite Buster by Alice"
 @onready var settingsmenu : AudioStreamPlayer

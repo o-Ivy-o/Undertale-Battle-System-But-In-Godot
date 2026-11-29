@@ -12,6 +12,7 @@ var PlayerName : String = "CHARA"
 var PlayerLove : int = 1
 var SetName : bool = false
 var watchedintro : bool = false
+var Fun : int = 0
 
 func _ready() -> void:
 	var screensize = DisplayServer.window_get_size()

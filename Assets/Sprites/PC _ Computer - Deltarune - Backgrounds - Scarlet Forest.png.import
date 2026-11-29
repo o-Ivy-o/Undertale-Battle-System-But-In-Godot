@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dbx6pchhgd5j"
-path="res://.godot/imported/red.png-f135b8eefd3a51f6ef0480aba71e3c86.ctex"
+uid="uid://d4lau23453v31"
+path="res://.godot/imported/PC _ Computer - Deltarune - Backgrounds - Scarlet Forest.png-c35279018840d82c2b95c44ed4c8b296.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Scripts/Globally Needed/red.png"
-dest_files=["res://.godot/imported/red.png-f135b8eefd3a51f6ef0480aba71e3c86.ctex"]
+source_file="res://Assets/Sprites/PC _ Computer - Deltarune - Backgrounds - Scarlet Forest.png"
+dest_files=["res://.godot/imported/PC _ Computer - Deltarune - Backgrounds - Scarlet Forest.png-c35279018840d82c2b95c44ed4c8b296.ctex"]
 
 [params]
 
