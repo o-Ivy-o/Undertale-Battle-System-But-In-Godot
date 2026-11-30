@@ -8,7 +8,7 @@ func _ready() -> void:
 
 func save():
 	if Global.Fun == 0:
-		Global.Fun = randi_range(1,99)
+		Global.Fun = randi_range(0,99)
 	var save_dict = {
 		name = Global.PlayerName,
 		border = Global.border,

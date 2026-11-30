@@ -14,7 +14,7 @@ func _process(_delta: float) -> void:
 		Global.PlayerName = "CHARA"
 		Global.SetName = false
 		Global.PlayerLove = 1
-		Global.Fun = randi_range(1,99)
+		Global.Fun = randi_range(0,99)
 		AudioHandler.settingsmenu.stop()
 		await get_tree().create_timer(.1).timeout
 		get_tree().change_scene_to_file("res://Scenes/intro.tscn")

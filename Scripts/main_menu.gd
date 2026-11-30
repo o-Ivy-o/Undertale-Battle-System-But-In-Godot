@@ -37,7 +37,7 @@ func _process(_delta: float) -> void:
 				$".".hide()
 				cnmi = false
 				if Global.Fun == 66:
-					Global.Fun = 1
+					Global.Fun = 0
 					get_tree().change_scene_to_file("res://Scenes/rm_egg.tscn")
 					SaveManager.save_game()
 				else:
