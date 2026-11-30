@@ -37,7 +37,10 @@ func _process(_delta: float) -> void:
 				cnmi = false
 				match Global.Fun:
 					66:
-						Global.Fun = 0
+						if OS.is_debug_build():
+							Global.Fun = 66
+						else:
+							Global.Fun = 0
 						get_tree().change_scene_to_file("res://Scenes/rm_egg.tscn")
 						SaveManager.save_game()
 					_:
