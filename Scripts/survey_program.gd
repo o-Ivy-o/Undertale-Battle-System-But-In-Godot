@@ -27,6 +27,12 @@ func nextpage():
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
+	
+	if Input.is_action_pressed("Back"):
+		$Type.wait_time = 0.001
+	elif Input.is_action_just_released("Back"):
+		$Type.wait_time = 0.1
+	
 	dialogue = ["       Hello Player.\n      Before we Begin.","  Please name the fallen\n          Human.","           . . .","      We Called Them:\n           "+nametxt.text,"       We shall now
 		   Begin."]
 	mxtxtp = dialogue.size() -1
