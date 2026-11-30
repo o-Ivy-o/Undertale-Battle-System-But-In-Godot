@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://djquesnsypclm"]
 
 [ext_resource type="Script" uid="uid://dr2wm54wmtvfs" path="res://Scripts/battle_system.gd" id="1_gsykg"]
-[ext_resource type="PackedScene" uid="uid://ct7163kke0s6c" path="res://Scenes/Border.tscn" id="1_v0xf2"]
 [ext_resource type="Texture2D" uid="uid://tvs8hwlpbmdb" path="res://Assets/Sprites/UiButtons/FightButton1.png" id="2_01pil"]
 [ext_resource type="Texture2D" uid="uid://idyq8f6uq73f" path="res://Assets/Sprites/BattleBack.png" id="2_kapky"]
 [ext_resource type="Texture2D" uid="uid://digfwdrawb74r" path="res://Assets/Sprites/UiButtons/FightButton2.png" id="3_cwell"]
@@ -732,8 +731,6 @@ animations = [{
 
 [node name="Battle System" type="Node" unique_id=2143983227]
 script = ExtResource("1_gsykg")
-
-[node name="Control" parent="." unique_id=2123590375 instance=ExtResource("1_v0xf2")]
 
 [node name="BattleBack" type="Sprite2D" parent="." unique_id=551147880]
 position = Vector2(240, 81)
