@@ -139,19 +139,18 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dmov4"]
-size = Vector2(16, 10)
+size = Vector2(16, 5)
 
 [node name="Frisk" type="CharacterBody2D" unique_id=620010967]
 script = ExtResource("1_r6cj8")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1357169942]
 sprite_frames = SubResource("SpriteFrames_g4v7s")
-animation = &"down"
-frame = 2
-frame_progress = 0.3288316
+animation = &"up"
+autoplay = "up"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1071627059]
-position = Vector2(0, 10)
+position = Vector2(0, 12.5)
 shape = SubResource("RectangleShape2D_dmov4")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1832058556]

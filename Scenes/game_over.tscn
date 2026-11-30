@@ -536,3 +536,11 @@ text = "GAME OVER"
 [node name="MusGameover" type="AudioStreamPlayer2D" parent="." unique_id=1984393297]
 position = Vector2(147, 188)
 stream = ExtResource("12_gs2es")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1959643793]
+z_index = -5
+z_as_relative = false
+layout_mode = 0
+offset_right = 479.0
+offset_bottom = 271.0
+color = Color(0, 0, 0, 1)

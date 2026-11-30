@@ -1015,6 +1015,13 @@ sprite_frames = SubResource("SpriteFrames_pe0rm")
 animation = &"Vegetoid"
 frame_progress = 0.9649107
 
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1464312271]
+z_index = -5
+z_as_relative = false
+offset_right = 479.0
+offset_bottom = 271.0
+color = Color(0, 0, 0, 1)
+
 [connection signal="timeout" from="BHellBox/Text/LetterTimer" to="." method="_on_letter_timer_timeout"]
 [connection signal="hit" from="Bullets/TestBullet" to="BSoul" method="_on_test_bullet_hit"]
 [connection signal="hit" from="Bullets/TestBullet2" to="BSoul" method="_on_test_bullet_hit"]

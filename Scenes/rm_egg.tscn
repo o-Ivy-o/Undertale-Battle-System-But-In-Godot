@@ -1,8 +1,10 @@
 [gd_scene format=3 uid="uid://v1ceh68aym57"]
 
+[ext_resource type="Script" uid="uid://c6r1wxq5gtyvl" path="res://Scripts/rm_egg.gd" id="1_p8i2l"]
 [ext_resource type="Texture2D" uid="uid://d4lau23453v31" path="res://Assets/Sprites/PC _ Computer - Deltarune - Backgrounds - Scarlet Forest.png" id="1_t5lxe"]
 [ext_resource type="PackedScene" uid="uid://b5mpsqsnrtrb0" path="res://Scenes/collision.tscn" id="3_p8i2l"]
 [ext_resource type="PackedScene" uid="uid://ctonsfy6vsmvr" path="res://Scenes/frisk.tscn" id="3_yj4r6"]
+[ext_resource type="Texture2D" uid="uid://b5jarhdk4i13o" path="res://Assets/Sprites/tree.png" id="5_hhmly"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_p8i2l"]
 texture = ExtResource("1_t5lxe")
@@ -691,19 +693,50 @@ tile_size = Vector2i(20, 20)
 sources/0 = SubResource("TileSetAtlasSource_p8i2l")
 
 [node name="rm_egg" type="Node2D" unique_id=1214540835]
+y_sort_enabled = true
+script = ExtResource("1_p8i2l")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=769353954]
+z_index = -5
+z_as_relative = false
+offset_right = 479.0
+offset_bottom = 271.0
+color = Color(0, 0, 0, 1)
 
 [node name="TileMap" type="TileMap" parent="." unique_id=815366071]
 tile_set = SubResource("TileSet_g4v7s")
 format = 2
-layer_0/tile_data = PackedInt32Array(786443, 262144, 1, 786444, 262144, 1, 655371, 262144, 1, 655372, 262144, 1, 720907, 262144, 1, 720908, 262144, 1, 589834, 262144, 1, 589835, 262144, 1, 589837, 262144, 1, 589836, 262144, 1, 524297, 262144, 1, 524298, 262144, 1, 524299, 262144, 1, 524300, 262144, 1, 524301, 262144, 1, 524302, 262144, 1, 458760, 262144, 1, 458761, 262144, 1, 458762, 262144, 1, 458763, 262144, 1, 458764, 262144, 1, 458765, 262144, 1, 458766, 262144, 1, 458767, 262144, 1, 393224, 262144, 1, 327688, 262144, 1, 327689, 262144, 1, 393225, 262144, 1, 393226, 262144, 1, 327690, 262144, 1, 327691, 262144, 1, 393227, 262144, 1, 393228, 262144, 1, 327692, 262144, 1, 327693, 262144, 1, 393229, 262144, 1, 393230, 262144, 1, 327694, 262144, 1, 327695, 262144, 1, 393231, 262144, 1, 262152, 262144, 1, 262153, 262144, 1, 262155, 262144, 1, 262156, 262144, 1, 262154, 262144, 1, 262157, 262144, 1, 262158, 262144, 1, 262159, 262144, 1, 196617, 262144, 1, 196618, 262144, 1, 196619, 262144, 1, 196620, 262144, 1, 196621, 262144, 1, 196622, 262144, 1)
+layer_0/tile_data = PackedInt32Array(786443, 393216, 6, 786444, 393216, 6, 655371, 393216, 6, 655372, 393216, 6, 720907, 393216, 6, 720908, 393216, 6, 589835, 393216, 6, 589836, 393216, 6, 524298, 393216, 6, 524299, 393216, 6, 524300, 393216, 6, 524301, 393216, 6, 458761, 393216, 6, 458762, 393216, 6, 458763, 393216, 6, 458764, 393216, 6, 458765, 393216, 6, 458766, 393216, 6, 327689, 393216, 6, 393225, 393216, 6, 393226, 393216, 6, 327690, 393216, 6, 327691, 393216, 6, 393227, 393216, 6, 393228, 393216, 6, 327692, 393216, 6, 327693, 393216, 6, 393229, 393216, 6, 393230, 393216, 6, 327694, 393216, 6, 262155, 393216, 6, 262156, 393216, 6, 262154, 393216, 6, 262157, 393216, 6)
 
 [node name="Frisk" parent="." unique_id=620010967 instance=ExtResource("3_yj4r6")]
-position = Vector2(240, 134)
+position = Vector2(240, 209)
+
+[node name="Tree" type="Sprite2D" parent="." unique_id=1446700248]
+position = Vector2(251, 138)
+texture = ExtResource("5_hhmly")
+offset = Vector2(0, -33)
 
 [node name="StaticBody2D" parent="." unique_id=1454561831 instance=ExtResource("3_p8i2l")]
-position = Vector2(40.000004, 260)
+position = Vector2(40, 239.945)
 scale = Vector2(-18, -6)
 
 [node name="StaticBody2D2" parent="." unique_id=1132143461 instance=ExtResource("3_p8i2l")]
-position = Vector2(370, 310.00003)
+position = Vector2(370, 289.995)
 scale = Vector2(-11, -11)
+
+[node name="StaticBody2D3" parent="." unique_id=710806801 instance=ExtResource("3_p8i2l")]
+position = Vector2(70, 116)
+scale = Vector2(1.03, 11.68)
+
+[node name="StaticBody2D4" parent="." unique_id=267406416 instance=ExtResource("3_p8i2l")]
+position = Vector2(237, 26)
+scale = Vector2(19.715, 1)
+
+[node name="StaticBody2D5" parent="." unique_id=2041344250 instance=ExtResource("3_p8i2l")]
+position = Vector2(409, 114)
+rotation = 1.5707964
+scale = Vector2(19.715, 1)
+
+[node name="StaticBody2D6" parent="." unique_id=1219828491 instance=ExtResource("3_p8i2l")]
+position = Vector2(245, 144)
+scale = Vector2(1.945, 0.635)

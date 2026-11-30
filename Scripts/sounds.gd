@@ -28,6 +28,8 @@ extends Node
 @onready var mus_battle_1: AudioStreamPlayer = $BattleThemes/MusBattle1
 @onready var polite_buster_by_alice: AudioStreamPlayer = $"BattleThemes/Polite Buster by Alice"
 @onready var settingsmenu : AudioStreamPlayer
+@onready var man: AudioStreamPlayer = $Music/Man
+
 var time = Time.get_datetime_dict_from_system()
 var mnth = time["month"]
 
