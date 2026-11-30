@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://b5mpsqsnrtrb0" path="res://Scenes/collision.tscn" id="3_p8i2l"]
 [ext_resource type="PackedScene" uid="uid://ctonsfy6vsmvr" path="res://Scenes/frisk.tscn" id="3_yj4r6"]
 [ext_resource type="Texture2D" uid="uid://b5jarhdk4i13o" path="res://Assets/Sprites/tree.png" id="5_hhmly"]
+[ext_resource type="PackedScene" uid="uid://r4wctgwwbqmc" path="res://Scenes/text.tscn" id="6_suimb"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_p8i2l"]
 texture = ExtResource("1_t5lxe")
@@ -740,3 +741,7 @@ scale = Vector2(19.715, 1)
 [node name="StaticBody2D6" parent="." unique_id=1219828491 instance=ExtResource("3_p8i2l")]
 position = Vector2(245, 144)
 scale = Vector2(1.945, 0.635)
+
+[node name="Text" parent="." unique_id=1521356615 instance=ExtResource("6_suimb")]
+position = Vector2(240, 168)
+text = "Well the text types it seems."

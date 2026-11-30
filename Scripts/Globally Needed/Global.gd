@@ -13,6 +13,7 @@ var PlayerLove : int = 1
 var SetName : bool = false
 var watchedintro : bool = false
 var Fun : int = 0
+var Player : CharacterBody2D
 
 func _ready() -> void:
 	var screensize = DisplayServer.window_get_size()

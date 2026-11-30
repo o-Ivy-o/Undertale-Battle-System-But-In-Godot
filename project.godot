@@ -32,6 +32,8 @@ Global="*uid://cxpi3hg4ess06"
 SaveManager="*uid://kofpwo51bun7"
 AudioHandler="*uid://bnn0j1wj3pb1m"
 Data="*uid://dhwjispevlqq4"
+DialogueBox="*uid://cvue03h1p4re6"
+QuitGame="*uid://ccqih6e0feafs"
 
 [display]
 

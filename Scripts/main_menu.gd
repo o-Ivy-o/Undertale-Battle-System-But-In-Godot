@@ -31,17 +31,17 @@ func _process(_delta: float) -> void:
 			0:
 				AudioHandler.menu.stop()
 				AudioHandler.snd_select.play()
-				#print("not starting battle")
 				$"../DogCheck/InukumaWip".play()
 				$"../DogCheck".show()
 				$".".hide()
 				cnmi = false
-				if Global.Fun == 66:
-					Global.Fun = 0
-					get_tree().change_scene_to_file("res://Scenes/rm_egg.tscn")
-					SaveManager.save_game()
-				else:
-					get_tree().change_scene_to_file("res://Scenes/battle_system.tscn")
+				match Global.Fun:
+					66:
+						Global.Fun = 0
+						get_tree().change_scene_to_file("res://Scenes/rm_egg.tscn")
+						SaveManager.save_game()
+					_:
+						get_tree().change_scene_to_file("res://Scenes/battle_system.tscn")
 			1:
 				AudioHandler.snd_select.play()
 				hidemenu()
