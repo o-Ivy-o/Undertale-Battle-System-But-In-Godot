@@ -6,6 +6,8 @@
 [ext_resource type="PackedScene" uid="uid://ctonsfy6vsmvr" path="res://Scenes/frisk.tscn" id="3_yj4r6"]
 [ext_resource type="Texture2D" uid="uid://b5jarhdk4i13o" path="res://Assets/Sprites/tree.png" id="5_hhmly"]
 [ext_resource type="PackedScene" uid="uid://r4wctgwwbqmc" path="res://Scenes/text.tscn" id="6_suimb"]
+[ext_resource type="PackedScene" uid="uid://b2hlcanj4mgmr" path="res://Scenes/warp.tscn" id="7_6dawi"]
+[ext_resource type="PackedScene" uid="uid://c8h6dyrsw5sp2" path="res://Scenes/Main Menu.tscn" id="8_28jto"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_p8i2l"]
 texture = ExtResource("1_t5lxe")
@@ -743,5 +745,11 @@ position = Vector2(245, 144)
 scale = Vector2(1.945, 0.635)
 
 [node name="Text" parent="." unique_id=1521356615 instance=ExtResource("6_suimb")]
-position = Vector2(240, 168)
-text = "Well the text types it seems."
+position = Vector2(244.99998, 149)
+scale = Vector2(1.87, 0.12)
+text = "Behind the Tree."
+
+[node name="Warp" parent="." unique_id=2009297318 instance=ExtResource("7_6dawi")]
+position = Vector2(240.00002, 247.99998)
+scale = Vector2(2.32, 0.51)
+destination = ExtResource("8_28jto")

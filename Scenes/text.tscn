@@ -9,5 +9,7 @@ script = ExtResource("1_uqcb1")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=50426442]
 shape = SubResource("RectangleShape2D_g4v7s")
+debug_color = Color(0.34459016, 0.48531467, 1, 0.41960785)
 
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

@@ -6,3 +6,4 @@
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1426966872]
 shape = SubResource("RectangleShape2D_g4v7s")
+debug_color = Color(0.9966337, 0, 0.19181937, 0.41960785)

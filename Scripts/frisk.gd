@@ -2,11 +2,19 @@ extends CharacterBody2D
 
 const movespeed = 75
 @export var canmove = true
+@export var caninteract = true
 
 func _ready() -> void:
 	Global.Player = self
+	$InteractZone/CollisionShape2D.disabled = true
 
 func _physics_process(delta: float) -> void:
+	
+	if canmove and caninteract:
+		if Input.is_action_just_pressed("Accept"):
+			$InteractZone/CollisionShape2D.disabled = false
+			get_tree().create_timer(.1).timeout.connect(_ready)
+	
 	if canmove:
 		if Input.is_action_pressed("Down"):
 			velocity.y = 60
@@ -40,3 +48,17 @@ func _physics_process(delta: float) -> void:
 			velocity.x = 0
 	if Input.is_action_just_released("Right"):
 			velocity.x = 0
+	
+	match $AnimatedSprite2D.animation:
+		"up":
+			$InteractZone/CollisionShape2D.position = Vector2(0,0)
+			$InteractZone/CollisionShape2D.rotation_degrees = 0
+		"down":
+			$InteractZone/CollisionShape2D.position = Vector2(0,25)
+			$InteractZone/CollisionShape2D.rotation_degrees = 0
+		"left":
+			$InteractZone/CollisionShape2D.position = Vector2(-16,7)
+			$InteractZone/CollisionShape2D.rotation_degrees = -90
+		"right":
+			$InteractZone/CollisionShape2D.position = Vector2(15,7)
+			$InteractZone/CollisionShape2D.rotation_degrees = 90

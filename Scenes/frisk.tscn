@@ -141,6 +141,9 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dmov4"]
 size = Vector2(16, 5)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7he6b"]
+size = Vector2(16, 20)
+
 [node name="Frisk" type="CharacterBody2D" unique_id=620010967]
 script = ExtResource("1_r6cj8")
 
@@ -152,9 +155,18 @@ autoplay = "up"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1071627059]
 position = Vector2(0, 12.5)
 shape = SubResource("RectangleShape2D_dmov4")
+debug_color = Color(0.29493183, 0.62943524, 7.70092e-07, 0.41960785)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1832058556]
 limit_left = 68
 limit_top = 5
 limit_right = 411
 limit_bottom = 267
+
+[node name="InteractZone" type="Area2D" parent="." unique_id=1501403704]
+metadata/interact = ""
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractZone" unique_id=2041500600]
+shape = SubResource("RectangleShape2D_7he6b")
+debug_color = Color(0.90902174, 0.2257469, 0.50324297, 0.41960785)
+metadata/interact = ""

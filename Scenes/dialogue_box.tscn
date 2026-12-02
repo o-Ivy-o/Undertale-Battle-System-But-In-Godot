@@ -38,6 +38,14 @@ text = "* Behind the Tree."
 scroll_active = false
 
 [node name="TypeTimer" type="Timer" parent="Box/Text" unique_id=550053780]
-wait_time = 0.1
+wait_time = 0.05
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Box/Text" unique_id=1979626199]
+layout_mode = 0
+offset_left = 41.0
+offset_top = 20.0
+offset_right = 81.0
+offset_bottom = 60.0
+text = "Yes"
 
 [connection signal="timeout" from="Box/Text/TypeTimer" to="." method="_on_type_timer_timeout"]

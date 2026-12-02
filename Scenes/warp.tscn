@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://b2hlcanj4mgmr"]
+
+[ext_resource type="Script" uid="uid://m2ik54af4n5k" path="res://warp.gd" id="1_h7h4w"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u2maq"]
+size = Vector2(18, 20)
+
+[node name="Warp" type="Area2D" unique_id=2009297318]
+script = ExtResource("1_h7h4w")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1280204130]
+shape = SubResource("RectangleShape2D_u2maq")
+debug_color = Color(0.14901961, 0.64705884, 0, 0.6392157)
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

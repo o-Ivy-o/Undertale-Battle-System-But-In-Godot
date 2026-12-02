@@ -31,8 +31,6 @@ func _process(_delta: float) -> void:
 			0:
 				AudioHandler.menu.stop()
 				AudioHandler.snd_select.play()
-				$"../DogCheck/InukumaWip".play()
-				$"../DogCheck".show()
 				$".".hide()
 				cnmi = false
 				match Global.Fun:
