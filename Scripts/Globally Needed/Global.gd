@@ -28,12 +28,12 @@ func _unhandled_input(event: InputEvent) -> void:
 		"InputEventKey":
 			if Input.is_action_just_pressed("fullscreen"):
 				togglefullscreen()
-			elif Input.is_action_just_pressed("ui_accept"):
-				if Global.Fun != 66:
-					Global.Fun = 66
+			elif Input.is_action_just_pressed("space") and OS.is_debug_build():
+				if Fun != 66:
+					Fun = 66
 					SaveManager.save_game()
 				else:
-					Global.Fun = randi_range(0,99)
+					Fun = randi_range(0,99)
 
 func togglefullscreen():
 	if fs == false:

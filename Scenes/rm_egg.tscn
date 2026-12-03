@@ -747,9 +747,19 @@ scale = Vector2(1.945, 0.635)
 [node name="Text" parent="." unique_id=1521356615 instance=ExtResource("6_suimb")]
 position = Vector2(244.99998, 149)
 scale = Vector2(1.87, 0.12)
-text = "Behind the Tree."
+type = Array[int]([0])
+text = Array[String](["(He is behind the tree.)"])
 
 [node name="Warp" parent="." unique_id=2009297318 instance=ExtResource("7_6dawi")]
 position = Vector2(240.00002, 247.99998)
 scale = Vector2(2.32, 0.51)
 destination = ExtResource("8_28jto")
+
+[node name="Text2" parent="." unique_id=2088446311 instance=ExtResource("6_suimb")]
+position = Vector2(252, 106)
+type = Array[int]([0, 1, 0, 0])
+text = Array[String](["(Well, there is a man here.)", "(He offered you something.)", "(You received an Egg.)", "(Then he needn't be here.)"])
+choice = Array[String](["Yes", "No"])
+
+[node name="StaticBody2D7" parent="." unique_id=151648749 instance=ExtResource("3_p8i2l")]
+position = Vector2(252, 106)

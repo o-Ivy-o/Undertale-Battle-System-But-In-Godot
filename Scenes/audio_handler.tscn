@@ -22,6 +22,7 @@
 [ext_resource type="AudioStream" uid="uid://6ybynma66tq8" path="res://Assets/Music/inukuma_wip.ogg" id="17_i2v87"]
 [ext_resource type="AudioStream" uid="uid://cekp8j8nhht0" path="res://Assets/Music/menu.ogg" id="18_0gbaw"]
 [ext_resource type="AudioStream" uid="uid://cgrdf2wdyoysd" path="res://Assets/Music/mus_options_fall.ogg" id="19_1mp5a"]
+[ext_resource type="AudioStream" uid="uid://baipn5dddcmg3" path="res://Assets/Sounds/SND_TXT1.wav" id="19_otbtp"]
 [ext_resource type="AudioStream" uid="uid://bhoe6qcidrw1x" path="res://Assets/Music/mus_options_summer.ogg" id="20_k8afl"]
 [ext_resource type="AudioStream" uid="uid://0w523frmy0vb" path="res://Assets/Music/mus_options_winter.ogg" id="21_1sj3s"]
 [ext_resource type="AudioStream" uid="uid://dobn1a43ogjmv" path="res://Assets/Music/mus_battle1.ogg" id="23_6odp6"]
@@ -99,6 +100,9 @@ stream = ExtResource("15_vce0h")
 [node name="SndWeaponpull" type="AudioStreamPlayer2D" parent="Sounds" unique_id=885192683]
 position = Vector2(75, 70)
 stream = ExtResource("16_mxah7")
+
+[node name="SndTxt1" type="AudioStreamPlayer" parent="Sounds" unique_id=1557012405]
+stream = ExtResource("19_otbtp")
 
 [node name="Music" type="Node" parent="." unique_id=48025430]
 

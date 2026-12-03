@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bsw58msowe60m" path="res://Scripts/dialogue_box.gd" id="1_tlprh"]
 [ext_resource type="Texture2D" uid="uid://dfq1h6iwfwxcy" path="res://Assets/Sprites/DialogueBox.png" id="2_kyvu4"]
 [ext_resource type="FontFile" uid="uid://bfcv1dehw42d3" path="res://Assets/Fonts/DeterminationMonoWebRegular-Z5oq.ttf" id="3_kyvu4"]
+[ext_resource type="Texture2D" uid="uid://bcnn3p3n2gbo6" path="res://Assets/Sprites/Soul.png" id="4_tlprh"]
 
 [node name="DialogueBox" type="Control" unique_id=1366939684]
 z_index = 5
@@ -29,23 +30,43 @@ patch_margin_bottom = 2
 
 [node name="Text" type="RichTextLabel" parent="Box" unique_id=976538602]
 layout_mode = 0
-offset_left = 6.0
+offset_left = 10.0
 offset_top = 4.0
-offset_right = 259.0
+offset_right = 263.0
 offset_bottom = 62.0
 theme_override_fonts/normal_font = ExtResource("3_kyvu4")
-text = "* Behind the Tree."
+text = "* Despite everything do you still like me?"
 scroll_active = false
+
+[node name="Soul" type="Sprite2D" parent="Box/Text" unique_id=465646123]
+visible = false
+position = Vector2(70, 48)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_tlprh")
 
 [node name="TypeTimer" type="Timer" parent="Box/Text" unique_id=550053780]
 wait_time = 0.05
 
-[node name="RichTextLabel" type="RichTextLabel" parent="Box/Text" unique_id=1979626199]
+[node name="Choice1" type="RichTextLabel" parent="Box/Text" unique_id=1979626199]
+visible = false
 layout_mode = 0
-offset_left = 41.0
-offset_top = 20.0
-offset_right = 81.0
-offset_bottom = 60.0
+offset_left = 75.0
+offset_top = 39.0
+offset_right = 136.0
+offset_bottom = 58.0
+theme_override_fonts/normal_font = ExtResource("3_kyvu4")
 text = "Yes"
+scroll_active = false
+
+[node name="Choice2" type="RichTextLabel" parent="Box/Text" unique_id=1257163033]
+visible = false
+layout_mode = 0
+offset_left = 140.0
+offset_top = 39.0
+offset_right = 201.0
+offset_bottom = 58.0
+theme_override_fonts/normal_font = ExtResource("3_kyvu4")
+text = "No"
+scroll_active = false
 
 [connection signal="timeout" from="Box/Text/TypeTimer" to="." method="_on_type_timer_timeout"]

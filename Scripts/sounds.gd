@@ -29,6 +29,7 @@ extends Node
 @onready var polite_buster_by_alice: AudioStreamPlayer = $"BattleThemes/Polite Buster by Alice"
 @onready var settingsmenu : AudioStreamPlayer
 @onready var man: AudioStreamPlayer = $Music/Man
+@onready var snd_txt_1: AudioStreamPlayer = $Sounds/SndTxt1
 
 var time = Time.get_datetime_dict_from_system()
 var mnth = time["month"]
