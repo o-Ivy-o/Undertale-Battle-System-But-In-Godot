@@ -7,7 +7,19 @@ var adjst = false
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
-	if Input.is_action_just_pressed("Quit") and cmi:
+	if index == 3 and not adjst and cmi:
+		if not AudioHandler.selectedBattleTheme.playing:
+			AudioHandler.selectedBattleTheme.play()
+			AudioHandler.settingsmenu.stream_paused = true
+		$BattleSong.text = "Battle Theme: " + str(Global.BattleThemeName)+" (Playing)"
+	elif index != 3 and cmi:
+		AudioHandler.selectedBattleTheme.stop()
+		if not AudioHandler.settingsmenu.playing:
+			AudioHandler.settingsmenu.stream_paused = false
+	elif adjst:
+		AudioHandler.selectedBattleTheme.stop()
+		AudioHandler.settingsmenu.stream_paused = false
+	if Input.is_action_just_pressed("Quit") and cmi and maxindex == 0:
 		Global.MusicVol = 1.0
 		Global.border = 0
 		Global.BattleTheme = 0
@@ -26,14 +38,15 @@ func _process(_delta: float) -> void:
 	$LOVE.label_settings.font_color = Color(Color.WHITE)
 	$MusicVol.text = "Master Volume: " + str(Global.MusicVol)
 	$Border.text = "Border: " + str(Global.BorderName)
-	$BattleSong.text = "Battle Theme: " + str(Global.BattleThemeName)
+	if index != 3 or adjst:
+		$BattleSong.text = "Battle Theme: " + str(Global.BattleThemeName)
 	$LOVE.text = "LOVE: " + str(Global.PlayerLove)
 	$Credit.visible = false
-	if Global.BattleTheme == 2:
+	if Global.BattleThemeName == "Polite Buster":
 		$Credit.visible = true
 		$Credit.text = "* Polite Buster by Alice:
 https://soundcloud.com/aarctoid"
-	elif Global.BattleTheme == 1:
+	elif Global.BattleThemeName == "Enemy Imminent":
 		$Credit.visible = true
 		$Credit.text = "* Enemy Imminent by Maisy"
 	if Input.is_action_just_pressed("Down") and cmi and index != maxindex:

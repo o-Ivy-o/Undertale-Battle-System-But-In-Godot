@@ -12,8 +12,8 @@ dest_files=["res://.godot/imported/mus_amalgam.ogg-c9a7485e0f53891551182200d5dff
 
 [params]
 
-loop=false
-loop_offset=0
-bpm=0
+loop=true
+loop_offset=0.0
+bpm=0.0
 beat_count=0
 bar_beats=4

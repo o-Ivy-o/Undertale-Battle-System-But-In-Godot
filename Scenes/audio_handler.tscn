@@ -29,6 +29,8 @@
 [ext_resource type="AudioStream" uid="uid://dve555j3skw3v" path="res://Assets/Music/RUDEBUSTER.ogg" id="24_yjp8e"]
 [ext_resource type="AudioStream" uid="uid://b6jkebjs7eaei" path="res://Assets/Sounds/man.ogg" id="25_wo5nc"]
 [ext_resource type="AudioStream" uid="uid://biuyl6c2l37ub" path="res://Assets/Sounds/wahwrahwRAJWAJ.ogg" id="25_yjp8e"]
+[ext_resource type="AudioStream" uid="uid://cy5jvsk3a5wp" path="res://Assets/Music/mus_battle2.ogg" id="28_gtwmr"]
+[ext_resource type="AudioStream" uid="uid://byn6gc7q1tf63" path="res://Assets/Music/mus_amalgam.ogg" id="29_fc86s"]
 
 [node name="AudioHandler" type="Node2D" unique_id=2107132292]
 script = ExtResource("1_6y3po")
@@ -133,6 +135,14 @@ stream = ExtResource("25_wo5nc")
 [node name="MusBattle1" type="AudioStreamPlayer" parent="BattleThemes" unique_id=1760197369]
 stream = ExtResource("23_6odp6")
 metadata/ThemeName = "Enemy Approach"
+
+[node name="MusBattle2" type="AudioStreamPlayer" parent="BattleThemes" unique_id=829294513]
+stream = ExtResource("28_gtwmr")
+metadata/ThemeName = "Stronger Enemies"
+
+[node name="MusAmalgam" type="AudioStreamPlayer" parent="BattleThemes" unique_id=779302239]
+stream = ExtResource("29_fc86s")
+metadata/ThemeName = "Amalgam"
 
 [node name="WahwrahwRajwaj" type="AudioStreamPlayer" parent="BattleThemes" unique_id=335656842]
 stream = ExtResource("25_yjp8e")
