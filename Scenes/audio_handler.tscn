@@ -138,7 +138,7 @@ metadata/ThemeName = "Enemy Approach"
 
 [node name="MusBattle2" type="AudioStreamPlayer" parent="BattleThemes" unique_id=829294513]
 stream = ExtResource("28_gtwmr")
-metadata/ThemeName = "Stronger Enemies"
+metadata/ThemeName = "Strong Monster"
 
 [node name="MusAmalgam" type="AudioStreamPlayer" parent="BattleThemes" unique_id=779302239]
 stream = ExtResource("29_fc86s")
