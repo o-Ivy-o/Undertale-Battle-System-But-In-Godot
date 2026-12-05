@@ -3,6 +3,9 @@
 [ext_resource type="Script" uid="uid://bxpe82cfwad6a" path="res://Scripts/main_menu.gd" id="1_ugbd5"]
 [ext_resource type="FontFile" uid="uid://bfcv1dehw42d3" path="res://Assets/Fonts/DeterminationMonoWebRegular-Z5oq.ttf" id="2_owi87"]
 [ext_resource type="FontFile" uid="uid://bcrxhig5scr35" path="res://Assets/Fonts/DeterminationSansWebRegular-369X.ttf" id="2_ugbd5"]
+[ext_resource type="PackedScene" uid="uid://bnk8e7o6753ll" path="res://Scenes/particle.tscn" id="4_0126h"]
+[ext_resource type="Script" uid="uid://chsu8yj8wmssn" path="res://Scenes/snowkiller.gd" id="6_4lp62"]
+[ext_resource type="Texture2D" uid="uid://d160dok6tvdsi" path="res://Assets/Sprites/friskchristmas.png" id="7_wib81"]
 [ext_resource type="Texture2D" uid="uid://dld152l58et2c" path="res://Assets/Sprites/mewtree.png" id="8_745pv"]
 [ext_resource type="Texture2D" uid="uid://cb7ftjtqc5dqx" path="res://Assets/Sprites/Flowery.png" id="8_drj1j"]
 [ext_resource type="Script" uid="uid://daevc0byf8i65" path="res://Scripts/settings_menu.gd" id="8_rovg4"]
@@ -30,6 +33,15 @@ font = ExtResource("2_owi87")
 [sub_resource type="LabelSettings" id="LabelSettings_wb4oo"]
 font = ExtResource("2_owi87")
 
+[sub_resource type="Curve2D" id="Curve2D_mjet1"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 92, 8.71, 0, 0, 0, 0, 368, 7.71)
+}
+point_count = 2
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_u2maq"]
+distance = -277.71
+
 [sub_resource type="LabelSettings" id="LabelSettings_qsuaf"]
 font = ExtResource("2_ugbd5")
 font_size = 32
@@ -43,10 +55,10 @@ font_color = Color(1, 1, 1, 0.58431375)
 [sub_resource type="LabelSettings" id="LabelSettings_2fos3"]
 font = ExtResource("2_owi87")
 
-[sub_resource type="LabelSettings" id="LabelSettings_x7wk2"]
+[sub_resource type="LabelSettings" id="LabelSettings_khn32"]
 font = ExtResource("2_owi87")
 
-[sub_resource type="LabelSettings" id="LabelSettings_khn32"]
+[sub_resource type="LabelSettings" id="LabelSettings_x7wk2"]
 font = ExtResource("2_owi87")
 
 [node name="Menu" type="Control" unique_id=722461253]
@@ -76,6 +88,7 @@ anchors_preset = 0
 offset_top = -6.71
 offset_bottom = -6.71
 script = ExtResource("8_rovg4")
+p = ExtResource("4_0126h")
 
 [node name="AUDIO" type="Label" parent="Settings Menu" unique_id=59388908]
 layout_mode = 0
@@ -170,17 +183,6 @@ theme_override_colors/default_color = Color(1, 1, 1, 0.5137255)
 theme_override_fonts/normal_font = ExtResource("2_owi87")
 text = "Take your time"
 
-[node name="HINT" type="RichTextLabel" parent="Settings Menu" unique_id=376024828]
-layout_mode = 0
-offset_left = 231.0
-offset_top = 249.71
-offset_right = 480.19904
-offset_bottom = 361.01666
-theme_override_colors/default_color = Color(1, 0, 0, 0.4117647)
-theme_override_fonts/normal_font = ExtResource("2_owi87")
-theme_override_font_sizes/normal_font_size = 12
-text = "Press ESC To Delete all Data"
-
 [node name="Credit" type="RichTextLabel" parent="Settings Menu" unique_id=1959465698]
 layout_mode = 0
 offset_left = 96.0
@@ -192,6 +194,27 @@ theme_override_fonts/normal_font = ExtResource("2_owi87")
 theme_override_font_sizes/normal_font_size = 8
 text = "* Polite Buster by Alice:
 https://soundcloud.com/aarctoid"
+
+[node name="Particle" type="Path2D" parent="Settings Menu" unique_id=999962813]
+curve = SubResource("Curve2D_mjet1")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="Settings Menu/Particle" unique_id=110651809]
+position = Vector2(92, 8.71)
+rotation = -0.0036231724
+
+[node name="ParticleTimer" type="Timer" parent="Settings Menu/Particle" unique_id=1766404249]
+wait_time = 0.009999999999999998
+
+[node name="Area2D" type="Area2D" parent="Settings Menu" unique_id=816447604]
+script = ExtResource("6_4lp62")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Settings Menu/Area2D" unique_id=1698756246]
+position = Vector2(223, 7.709999)
+shape = SubResource("WorldBoundaryShape2D_u2maq")
+
+[node name="Friskchristmas" type="Sprite2D" parent="Settings Menu" unique_id=1543911843]
+position = Vector2(380.41, 237.27)
+texture = ExtResource("7_wib81")
 
 [node name="Main Menu" type="Control" parent="." unique_id=1394740662]
 anchors_preset = 0
@@ -222,7 +245,17 @@ rotation = 6.213372
 text = "but in godot??"
 label_settings = SubResource("LabelSettings_s1fef")
 
-[node name="Start" type="Label" parent="Main Menu" unique_id=510479066]
+[node name="Flowery" type="Sprite2D" parent="Main Menu" unique_id=374681118]
+visible = false
+position = Vector2(103, 227)
+texture = ExtResource("8_drj1j")
+
+[node name="Buttons" type="Control" parent="Main Menu" unique_id=2066263843]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="0" type="Label" parent="Main Menu/Buttons" unique_id=510479066]
 layout_mode = 0
 offset_left = 208.0
 offset_top = 132.0
@@ -231,28 +264,32 @@ offset_bottom = 155.0
 text = "Start"
 label_settings = SubResource("LabelSettings_2fos3")
 
-[node name="Settings" type="Label" parent="Main Menu" unique_id=1931425304]
+[node name="1" type="Label" parent="Main Menu/Buttons" unique_id=548132253]
 layout_mode = 0
 offset_left = 208.0
 offset_top = 148.0
 offset_right = 272.0
 offset_bottom = 171.0
 text = "Settings"
-label_settings = SubResource("LabelSettings_x7wk2")
+label_settings = SubResource("LabelSettings_khn32")
 
-[node name="Exit" type="Label" parent="Main Menu" unique_id=543292933]
+[node name="2" type="Label" parent="Main Menu/Buttons" unique_id=1931425304]
 layout_mode = 0
 offset_left = 208.0
 offset_top = 164.0
 offset_right = 272.0
 offset_bottom = 187.0
+text = "Reset"
+label_settings = SubResource("LabelSettings_x7wk2")
+
+[node name="3" type="Label" parent="Main Menu/Buttons" unique_id=543292933]
+layout_mode = 0
+offset_left = 208.0
+offset_top = 180.0
+offset_right = 272.0
+offset_bottom = 203.0
 text = "Exit"
 label_settings = SubResource("LabelSettings_khn32")
-
-[node name="Flowery" type="Sprite2D" parent="Main Menu" unique_id=374681118]
-visible = false
-position = Vector2(103, 227)
-texture = ExtResource("8_drj1j")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=397564631]
 z_index = -5
@@ -261,3 +298,6 @@ layout_mode = 0
 offset_right = 479.0
 offset_bottom = 271.0
 color = Color(0, 0, 0, 1)
+
+[connection signal="timeout" from="Settings Menu/Particle/ParticleTimer" to="Settings Menu" method="_on_particle_timer_timeout"]
+[connection signal="body_entered" from="Settings Menu/Area2D" to="Settings Menu/Area2D" method="_on_body_entered"]

@@ -1,38 +1,37 @@
 extends Control
 
-var meni : int = 0
-var hi : int = 2
-var li : int = 0
-var cnmi : bool = true
-#@export var BattleSystem : PackedScene
+var index : int = 0
+var maxindex : int 
+var canindex : bool = true
 
 #when scene gets created
 func _ready() -> void:
 	$LOADING.visible = false
 	AudioHandler.menu.play()
+	maxindex = $"Main Menu/Buttons".get_child_count() -1
 	showmenu()
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("Down"):
-		if meni != hi and cnmi:
-			meni += 1
+		if index != maxindex and canindex:
+			index += 1
 			
 			AudioHandler.snd_menumove.play()
-			#print(meni)
+			#print(maxindex)
 	elif Input.is_action_just_pressed("Up"):
-		if meni != li and cnmi:
-			meni -= 1
+		if index != 0 and canindex:
+			index -= 1
 			AudioHandler.snd_menumove.play()
-			#print(meni)
-	if Input.is_action_just_pressed("Accept") and cnmi:
-		match meni:
+			#print(maxindex)
+	if Input.is_action_just_pressed("Accept") and canindex:
+		match index:
 			0:
 				AudioHandler.menu.stop()
 				AudioHandler.snd_select.play()
 				$".".hide()
-				cnmi = false
+				canindex = false
 				match Global.Fun:
 					66:
 						if OS.is_debug_build():
@@ -51,29 +50,22 @@ func _process(_delta: float) -> void:
 				AudioHandler.menu.stream_paused = true
 				AudioHandler.mus_harpnoise.play()
 				get_tree().create_timer(1).timeout.connect(AudioHandler.settingsmenu.play)
-				cnmi = false
-			2:
+				canindex = false
+				$"Settings Menu/Particle/ParticleTimer".start()
+			3:
 				AudioHandler.snd_select.play()
-				cnmi = false
+				canindex = false
 				await AudioHandler.snd_select.finished
 				#print("closing game")
 				get_tree().quit()
+			2:
+				SaveManager.reset_save_game()
 	#show selection for main menu
-	match meni:
-		0:
-			$"Main Menu/Start".label_settings.font_color = Color(Color.YELLOW)
-			$"Main Menu/Settings".label_settings.font_color = Color(Color.WHITE)
-			$"Main Menu/Exit".label_settings.font_color = Color(Color.WHITE)
-		1:
-			$"Main Menu/Settings".label_settings.font_color = Color(Color.YELLOW)
-			$"Main Menu/Start".label_settings.font_color = Color(Color.WHITE)
-			$"Main Menu/Exit".label_settings.font_color = Color(Color.WHITE)
-		2:
-			$"Main Menu/Exit".label_settings.font_color = Color(Color.YELLOW)
-			$"Main Menu/Start".label_settings.font_color = Color(Color.WHITE)
-			$"Main Menu/Settings".label_settings.font_color = Color(Color.WHITE)
-
-
+	for i in $"Main Menu/Buttons".get_children():
+		if i.name == str(index):
+			i.modulate = Color.YELLOW
+		else:
+			i.modulate = Color.WHITE
 
 func showmenu():
 	$"Main Menu".visible = true

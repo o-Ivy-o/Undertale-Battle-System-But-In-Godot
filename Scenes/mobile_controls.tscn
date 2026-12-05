@@ -122,6 +122,18 @@ passby_press = true
 action = "Up"
 visibility_mode = 1
 
+[node name="UpLeft2" type="TouchScreenButton" parent="CanvasLayer" unique_id=488674096]
+modulate = Color(1, 1, 1, 0)
+z_index = 6
+z_as_relative = false
+position = Vector2(11, 109.00001)
+scale = Vector2(2.5, 2.5)
+texture_normal = ExtResource("4_t18u1")
+texture_pressed = ExtResource("4_t18u1")
+passby_press = true
+action = "Left Up"
+visibility_mode = 1
+
 [node name="ESC" type="TouchScreenButton" parent="CanvasLayer" unique_id=685235623]
 modulate = Color(1, 1, 1, 0.4509804)
 position = Vector2(434, 3)

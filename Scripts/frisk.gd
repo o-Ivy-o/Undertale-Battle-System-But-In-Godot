@@ -9,7 +9,6 @@ func _ready() -> void:
 	$InteractZone/CollisionShape2D.disabled = true
 
 func _physics_process(delta: float) -> void:
-	
 	if canmove and caninteract:
 		if Input.is_action_just_pressed("Accept"):
 			$InteractZone/CollisionShape2D.disabled = false

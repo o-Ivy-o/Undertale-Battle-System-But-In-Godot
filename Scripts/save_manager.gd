@@ -21,6 +21,24 @@ func save():
 	}
 	return save_dict
 
+func reset_save_game():
+	var file = FileAccess.open(path,FileAccess.WRITE)
+	
+	var data = {
+		name = "CHARA",
+		border = 0,
+		theme = 0,
+		intro = true,
+		volume = 1,
+		named = false,
+		love = 1,
+		fun = randi_range(0,99)
+	}
+	
+	var json_string = JSON.stringify(data)
+	
+	file.store_line(json_string)
+
 func save_game():
 	var file = FileAccess.open(path,FileAccess.WRITE)
 	

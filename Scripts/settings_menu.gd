@@ -4,12 +4,14 @@ var index = 0
 const maxindex = 4
 @export var cmi : bool
 var adjst = false
+@export var p : PackedScene
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
 	if index == 3 and not adjst and cmi:
 		if not AudioHandler.selectedBattleTheme.playing:
 			AudioHandler.selectedBattleTheme.play()
+			AudioHandler.selectedBattleTheme
 			AudioHandler.settingsmenu.stream_paused = true
 		$BattleSong.text = "Battle Theme: " + str(Global.BattleThemeName)+" (Playing)"
 	elif index != 3 and cmi:
@@ -19,18 +21,6 @@ func _process(_delta: float) -> void:
 	elif adjst:
 		AudioHandler.selectedBattleTheme.stop()
 		AudioHandler.settingsmenu.stream_paused = false
-	if Input.is_action_just_pressed("Quit") and cmi and maxindex == 0:
-		Global.MusicVol = 1.0
-		Global.border = 0
-		Global.BattleTheme = 0
-		Global.PlayerName = "CHARA"
-		Global.SetName = false
-		Global.PlayerLove = 1
-		Global.Fun = randi_range(0,99)
-		AudioHandler.settingsmenu.stop()
-		await get_tree().create_timer(.1).timeout
-		get_tree().change_scene_to_file("res://Scenes/intro.tscn")
-		SaveManager.save_game()
 	$Exit.label_settings.font_color = Color(Color.WHITE)
 	$MusicVol.label_settings.font_color = Color(Color.WHITE)
 	$Border.label_settings.font_color = Color(Color.WHITE)
@@ -69,7 +59,7 @@ https://soundcloud.com/aarctoid"
 			AudioHandler.snd_select.play()
 			hide()
 			$"../Main Menu".show()
-			$"..".cnmi = true
+			$"..".canindex = true
 			AudioHandler.settingsmenu.stop()
 			AudioHandler.menu.stream_paused = false
 	elif Input.is_action_just_pressed("Left") and adjst:
@@ -139,3 +129,15 @@ https://soundcloud.com/aarctoid"
 			$BattleSong.label_settings.font_color = Color(Color.YELLOW)
 		4:
 			$LOVE.label_settings.font_color = Color(Color.YELLOW)
+
+
+func _on_particle_timer_timeout() -> void:
+
+		var particle = p.instantiate()
+		
+		var location = $Particle/PathFollow2D
+		location.progress_ratio = randf()
+		
+		particle.position = location.position
+		
+		add_child(particle)

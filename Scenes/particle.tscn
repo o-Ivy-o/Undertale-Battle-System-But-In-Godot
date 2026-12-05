@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://bnk8e7o6753ll"]
+
+[ext_resource type="Script" uid="uid://bv14383mh1ayy" path="res://Scenes/particle.gd" id="1_u2rni"]
+[ext_resource type="Texture2D" uid="uid://wsdf785rd2xe" path="res://Assets/Sprites/Snowflake.png" id="1_xhwoe"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u2maq"]
+size = Vector2(2, 2)
+
+[sub_resource type="Animation" id="Animation_u2rni"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Snowflake:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.6981317]
+}
+
+[sub_resource type="Animation" id="Animation_8weg4"]
+resource_name = "spin"
+length = 2.0
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Snowflake:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-0.6981317, 0.6981317]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_w338e"]
+_data = {
+&"RESET": SubResource("Animation_u2rni"),
+&"spin": SubResource("Animation_8weg4")
+}
+
+[node name="RigidBody2D" type="RigidBody2D" unique_id=70358541]
+gravity_scale = 0.2
+center_of_mass_mode = 1
+center_of_mass = Vector2(0.2, 0)
+script = ExtResource("1_u2rni")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1195178323]
+shape = SubResource("RectangleShape2D_u2maq")
+
+[node name="Snowflake" type="Sprite2D" parent="." unique_id=1778553082]
+modulate = Color(1, 1, 1, 0.49019608)
+z_index = 16
+z_as_relative = false
+rotation = 0.6981317
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_xhwoe")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=687667958]
+libraries/ = SubResource("AnimationLibrary_w338e")
+autoplay = &"spin"

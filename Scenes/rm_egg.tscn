@@ -697,6 +697,7 @@ sources/0 = SubResource("TileSetAtlasSource_p8i2l")
 
 [node name="rm_egg" type="Node2D" unique_id=1214540835]
 y_sort_enabled = true
+position = Vector2(-0.46, 0)
 script = ExtResource("1_p8i2l")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=769353954]
