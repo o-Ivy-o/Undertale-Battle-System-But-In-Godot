@@ -54,6 +54,7 @@ https://soundcloud.com/aarctoid"
 			cmi = false
 			adjst = true
 		else:
+			$Particle/ParticleTimer.stop()
 			SaveManager.save_game()
 			cmi = false
 			AudioHandler.snd_select.play()
@@ -139,5 +140,14 @@ func _on_particle_timer_timeout() -> void:
 		location.progress_ratio = randf()
 		
 		particle.position = location.position
+		
+		var direction = location.rotation + PI / 2
+		
+		direction += randf_range(-PI/ 4, PI / 4)
+		particle.rotation = direction
+		
+		var velo = Vector2(randf_range(90,90),0.0)
+		particle.linear_velocity = velo.rotated(direction)
+		
 		
 		add_child(particle)

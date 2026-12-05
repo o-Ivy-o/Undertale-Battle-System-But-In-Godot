@@ -42,7 +42,7 @@ func showdialogue(type: Array,text: Array,choice:Array):
 	$Box/Text/TypeTimer.start()
 
 func _on_type_timer_timeout() -> void:
-	print($Box/Text.get_character_line(9))
+	print()
 	if $Box/Text.visible_ratio != 1:
 		$Box/Text.visible_characters += 1
 		AudioHandler.snd_txt_1.pitch_scale = randi_range(0.90,1.10)

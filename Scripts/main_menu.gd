@@ -51,6 +51,7 @@ func _process(_delta: float) -> void:
 				AudioHandler.mus_harpnoise.play()
 				get_tree().create_timer(1).timeout.connect(AudioHandler.settingsmenu.play)
 				canindex = false
+				$"Settings Menu/AnimationPlayer".play("reveal")
 				$"Settings Menu/Particle/ParticleTimer".start()
 			3:
 				AudioHandler.snd_select.play()
@@ -60,6 +61,9 @@ func _process(_delta: float) -> void:
 				get_tree().quit()
 			2:
 				SaveManager.reset_save_game()
+				SaveManager.load_game()
+				get_tree().change_scene_to_file("res://Scenes/intro.tscn")
+				AudioHandler.menu.stop()
 	#show selection for main menu
 	for i in $"Main Menu/Buttons".get_children():
 		if i.name == str(index):
