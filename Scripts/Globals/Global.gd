@@ -14,6 +14,7 @@ var SetName : bool = false
 var watchedintro : bool = false
 var Fun : int = 0
 var Player : CharacterBody2D
+var Season : int #0 = summer 1 = fall 2 = winter
 
 func _ready() -> void:
 	var screensize = DisplayServer.window_get_size()

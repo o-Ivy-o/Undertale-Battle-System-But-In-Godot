@@ -13,6 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://vsulj57cjsm6" path="res://Assets/Sprites/UiButtons/MercyButton2.png" id="9_gsykg"]
 [ext_resource type="Texture2D" uid="uid://dfq1h6iwfwxcy" path="res://Assets/Sprites/DialogueBox.png" id="11_mlbmr"]
 [ext_resource type="FontFile" uid="uid://bfcv1dehw42d3" path="res://Assets/Fonts/DeterminationMonoWebRegular-Z5oq.ttf" id="12_mlbmr"]
+[ext_resource type="Script" uid="uid://dcv6cs6pw27yv" path="res://Scripts/fight_menu.gd" id="13_q76yu"]
 [ext_resource type="Script" uid="uid://dvyxab2clkc4i" path="res://Scripts/b_soul.gd" id="14_gsykg"]
 [ext_resource type="Texture2D" uid="uid://bcnn3p3n2gbo6" path="res://Assets/Sprites/Soul.png" id="14_n0o2g"]
 [ext_resource type="Script" uid="uid://8pn8cswv3swn" path="res://Scenes/progress_bar.gd" id="16_0bmtm"]
@@ -783,19 +784,6 @@ patch_margin_bottom = 3
 root_node = NodePath("../../Bullets")
 libraries/ = SubResource("AnimationLibrary_heo5b")
 
-[node name="Text" type="RichTextLabel" parent="BHellBox" unique_id=804385110]
-visible = false
-layout_mode = 0
-offset_left = 8.0
-offset_top = 7.0
-offset_right = 288.0
-offset_bottom = 60.0
-theme_override_fonts/normal_font = ExtResource("12_mlbmr")
-text = "* Hear me out what if gaster is the roaring knight?"
-
-[node name="LetterTimer" type="Timer" parent="BHellBox/Text" unique_id=87893033]
-wait_time = 0.05
-
 [node name="BulletHellAnimationPlayer" type="AnimationPlayer" parent="BHellBox" unique_id=1519387180]
 libraries/ = SubResource("AnimationLibrary_qpxiv")
 
@@ -853,6 +841,107 @@ grow_vertical = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="BHellBox/Right/StaticBody2D" unique_id=627684973]
 shape = SubResource("WorldBoundaryShape2D_0bmtm")
+
+[node name="FightMenu" type="Control" parent="BHellBox" unique_id=1948078288]
+visible = false
+anchors_preset = 0
+offset_right = 292.0
+offset_bottom = 66.0
+script = ExtResource("13_q76yu")
+
+[node name="Ene1" type="RichTextLabel" parent="BHellBox/FightMenu" unique_id=2128033509]
+layout_mode = 0
+offset_left = 25.0
+offset_top = 6.0
+offset_right = 154.0
+offset_bottom = 29.0
+theme_override_fonts/normal_font = ExtResource("12_mlbmr")
+text = "* Froggit"
+scroll_active = false
+
+[node name="HPBAR" type="TextureProgressBar" parent="BHellBox/FightMenu/Ene1" unique_id=144045490]
+layout_mode = 0
+offset_left = 88.0
+offset_top = 5.77
+offset_right = 108.0
+offset_bottom = 12.77
+value = 70.0
+texture_under = ExtResource("16_67hkl")
+texture_progress = ExtResource("16_67hkl")
+tint_under = Color(1, 0, 0, 1)
+tint_over = Color(0, 0, 0, 1)
+tint_progress = Color(0, 1, 0, 1)
+
+[node name="Ene2" type="RichTextLabel" parent="BHellBox/FightMenu" unique_id=1623205778]
+layout_mode = 0
+offset_left = 25.0
+offset_top = 22.0
+offset_right = 154.0
+offset_bottom = 45.00003
+theme_override_fonts/normal_font = ExtResource("12_mlbmr")
+text = "* Froggit"
+scroll_active = false
+
+[node name="HPBAR" type="TextureProgressBar" parent="BHellBox/FightMenu/Ene2" unique_id=1725706986]
+layout_mode = 0
+offset_left = 88.0
+offset_top = 5.77
+offset_right = 108.0
+offset_bottom = 12.77
+value = 70.0
+texture_under = ExtResource("16_67hkl")
+texture_progress = ExtResource("16_67hkl")
+tint_under = Color(1, 0, 0, 1)
+tint_over = Color(0, 0, 0, 1)
+tint_progress = Color(0, 1, 0, 1)
+
+[node name="Ene3" type="RichTextLabel" parent="BHellBox/FightMenu" unique_id=1634558301]
+layout_mode = 0
+offset_left = 25.0
+offset_top = 38.0
+offset_right = 154.0
+offset_bottom = 61.000046
+theme_override_fonts/normal_font = ExtResource("12_mlbmr")
+text = "* Froggit"
+scroll_active = false
+
+[node name="HPBAR" type="TextureProgressBar" parent="BHellBox/FightMenu/Ene3" unique_id=2107216570]
+layout_mode = 0
+offset_left = 88.0
+offset_top = 5.77
+offset_right = 108.0
+offset_bottom = 12.77
+value = 70.0
+texture_under = ExtResource("16_67hkl")
+texture_progress = ExtResource("16_67hkl")
+tint_under = Color(1, 0, 0, 1)
+tint_over = Color(0, 0, 0, 1)
+tint_progress = Color(0, 1, 0, 1)
+
+[node name="Text" type="RichTextLabel" parent="BHellBox" unique_id=804385110]
+visible = false
+layout_mode = 0
+offset_left = 8.0
+offset_top = 7.0
+offset_right = 288.0
+offset_bottom = 60.0
+theme_override_fonts/normal_font = ExtResource("12_mlbmr")
+text = "* Hear me out what if gaster is the roaring knight?"
+
+[node name="LetterTimer" type="Timer" parent="BHellBox/Text" unique_id=87893033]
+wait_time = 0.05
+
+[node name="MSoul" type="Control" parent="BHellBox" unique_id=1100277358]
+anchors_preset = 0
+offset_left = 57.0
+offset_top = -37.0
+offset_right = 57.0
+offset_bottom = -36.0
+metadata/_edit_group_ = true
+
+[node name="Soul" type="Sprite2D" parent="BHellBox/MSoul" unique_id=1750877144]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("14_n0o2g")
 
 [node name="StatusUI" type="Control" parent="." unique_id=391556456]
 layout_mode = 3
@@ -1015,7 +1104,8 @@ frame_progress = 0.9649107
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1464312271]
 z_index = -5
 z_as_relative = false
-offset_right = 479.0
+offset_left = 5.0
+offset_right = 484.0
 offset_bottom = 271.0
 color = Color(0, 0, 0, 1)
 

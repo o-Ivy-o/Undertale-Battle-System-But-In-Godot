@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://dld152l58et2c" path="res://Assets/Sprites/mewtree.png" id="8_745pv"]
 [ext_resource type="Texture2D" uid="uid://cb7ftjtqc5dqx" path="res://Assets/Sprites/Flowery.png" id="8_drj1j"]
 [ext_resource type="Script" uid="uid://daevc0byf8i65" path="res://Scripts/settings_menu.gd" id="8_rovg4"]
+[ext_resource type="Texture2D" uid="uid://bvmiyk2eacph3" path="res://Assets/Sprites/leaflitter.png" id="8_wib81"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_bowr3"]
 font = ExtResource("2_ugbd5")
@@ -273,10 +274,12 @@ position = Vector2(223, 7.709999)
 shape = SubResource("WorldBoundaryShape2D_u2maq")
 
 [node name="Friskchristmas" type="Sprite2D" parent="Settings Menu" unique_id=1543911843]
+visible = false
 position = Vector2(380.41, 237.27)
 texture = ExtResource("7_wib81")
 
 [node name="ColorRect2" type="ColorRect" parent="Settings Menu" unique_id=140743294]
+visible = false
 z_index = 20
 z_as_relative = false
 layout_mode = 0
@@ -287,6 +290,7 @@ offset_bottom = 298.42
 color = Color(0, 0, 0, 1)
 
 [node name="ColorRect" type="ColorRect" parent="Settings Menu" unique_id=323431718]
+visible = false
 z_index = 20
 z_as_relative = false
 layout_mode = 0
@@ -296,6 +300,11 @@ color = Color(0, 0, 0, 1)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Settings Menu" unique_id=286692873]
 libraries/ = SubResource("AnimationLibrary_tbdrc")
+
+[node name="Leaflitter" type="Sprite2D" parent="Settings Menu" unique_id=1646362396]
+visible = false
+position = Vector2(360, 250)
+texture = ExtResource("8_wib81")
 
 [node name="Main Menu" type="Control" parent="." unique_id=1394740662]
 anchors_preset = 0

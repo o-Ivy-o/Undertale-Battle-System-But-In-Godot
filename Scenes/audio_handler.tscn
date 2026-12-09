@@ -29,6 +29,7 @@
 [ext_resource type="AudioStream" uid="uid://dve555j3skw3v" path="res://Assets/Music/RUDEBUSTER.ogg" id="24_yjp8e"]
 [ext_resource type="AudioStream" uid="uid://b6jkebjs7eaei" path="res://Assets/Sounds/man.ogg" id="25_wo5nc"]
 [ext_resource type="AudioStream" uid="uid://biuyl6c2l37ub" path="res://Assets/Sounds/wahwrahwRAJWAJ.ogg" id="25_yjp8e"]
+[ext_resource type="AudioStream" uid="uid://bepo51vjnywoq" path="res://Assets/Music/mus_story.ogg" id="27_0eyr5"]
 [ext_resource type="AudioStream" uid="uid://cy5jvsk3a5wp" path="res://Assets/Music/mus_battle2.ogg" id="28_gtwmr"]
 [ext_resource type="AudioStream" uid="uid://byn6gc7q1tf63" path="res://Assets/Music/mus_amalgam.ogg" id="29_fc86s"]
 
@@ -129,6 +130,9 @@ stream = ExtResource("18_0gbaw")
 
 [node name="Man" type="AudioStreamPlayer" parent="Music" unique_id=531680455]
 stream = ExtResource("25_wo5nc")
+
+[node name="MusStory" type="AudioStreamPlayer" parent="Music" unique_id=1404324037]
+stream = ExtResource("27_0eyr5")
 
 [node name="BattleThemes" type="Node" parent="." unique_id=1832218537]
 

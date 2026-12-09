@@ -35,3 +35,13 @@ func _process(delta: float) -> void:
 				buttonindex = maxbuttonindex
 				$"..".startbhell()
 				AudioHandler.snd_menumove.play()
+				
+		if Input.is_action_just_pressed("Accept"):
+			match buttonindex:
+				0:
+					AudioHandler.snd_select.play()
+					canmoveindex = false
+					$"../BHellBox/FightMenu".visible = true
+					$"../BHellBox/Text".visible = false
+					$"../MSoul".visible = false
+					$"../BHellBox/FightMenu".canmoveindex = true

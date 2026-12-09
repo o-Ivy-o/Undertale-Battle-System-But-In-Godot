@@ -6,6 +6,16 @@ const maxindex = 4
 var adjst = false
 @export var p : PackedScene
 
+func _ready() -> void:
+	match Global.Season:
+		0:
+			$Friskchristmas.visible = false
+		1:
+			$Friskchristmas.visible = false
+			$Leaflitter.visible = true
+		2:
+			$Friskchristmas.visible = true
+
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
 	if index == 3 and not adjst and cmi:

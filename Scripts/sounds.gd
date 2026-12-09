@@ -30,6 +30,7 @@ extends Node
 @onready var settingsmenu : AudioStreamPlayer
 @onready var man: AudioStreamPlayer = $Music/Man
 @onready var snd_txt_1: AudioStreamPlayer = $Sounds/SndTxt1
+@onready var mus_story: AudioStreamPlayer = $Music/MusStory
 
 var time = Time.get_datetime_dict_from_system()
 var mnth = time["month"]
@@ -44,10 +45,13 @@ func checktime():
 	match mnth:
 		3,4,5,9,10: #fall
 			settingsmenu = $Music/MusOptionsFall
+			Global.Season = 1
 		6,7,8: #summer
 			settingsmenu = $Music/MusOptionsSummer
+			Global.Season = 0
 		11,12,1,2: #winter
 			settingsmenu = $Music/MusOptionsWinter
+			Global.Season = 2
 	
 	#print(mnth)
 
