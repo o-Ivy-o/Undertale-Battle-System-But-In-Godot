@@ -279,7 +279,6 @@ position = Vector2(380.41, 237.27)
 texture = ExtResource("7_wib81")
 
 [node name="ColorRect2" type="ColorRect" parent="Settings Menu" unique_id=140743294]
-visible = false
 z_index = 20
 z_as_relative = false
 layout_mode = 0
@@ -290,7 +289,6 @@ offset_bottom = 298.42
 color = Color(0, 0, 0, 1)
 
 [node name="ColorRect" type="ColorRect" parent="Settings Menu" unique_id=323431718]
-visible = false
 z_index = 20
 z_as_relative = false
 layout_mode = 0
