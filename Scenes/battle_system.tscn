@@ -17,14 +17,19 @@
 [ext_resource type="Script" uid="uid://dvyxab2clkc4i" path="res://Scripts/b_soul.gd" id="14_gsykg"]
 [ext_resource type="Texture2D" uid="uid://bcnn3p3n2gbo6" path="res://Assets/Sprites/Soul.png" id="14_n0o2g"]
 [ext_resource type="Script" uid="uid://8pn8cswv3swn" path="res://Scenes/progress_bar.gd" id="16_0bmtm"]
+[ext_resource type="Script" uid="uid://vrq8w3ns2mxo" path="res://Scripts/act_selection_menu.gd" id="16_40we0"]
 [ext_resource type="Texture2D" uid="uid://dcp8fnn5cef4j" path="res://Assets/Sprites/adadas.png" id="16_67hkl"]
 [ext_resource type="Texture2D" uid="uid://4sw8ayssp3e2" path="res://Assets/Sprites/Blue.png" id="16_qpxiv"]
 [ext_resource type="Texture2D" uid="uid://cgjstbme2c7sc" path="res://Assets/Sprites/Bluehurt.png" id="17_e5ted"]
 [ext_resource type="Texture2D" uid="uid://c8m2scrjj15a5" path="res://Assets/Sprites/redhurt.png" id="17_j2wp6"]
+[ext_resource type="Script" uid="uid://cr31131nofpni" path="res://Scripts/mercy_selection_menu.gd" id="17_jdlsh"]
+[ext_resource type="Script" uid="uid://ikgvsawsxsxc" path="res://Scripts/item_selection_menu.gd" id="19_e1h6d"]
 [ext_resource type="Script" uid="uid://cgfpmynhwboba" path="res://Scripts/bullets.gd" id="20_e5ted"]
 [ext_resource type="PackedScene" uid="uid://baqeva5lfidp2" path="res://Scenes/test_bullet.tscn" id="20_qpxiv"]
+[ext_resource type="Texture2D" uid="uid://dy54x6a3gi7dx" path="res://Assets/Sprites/Soul Flee.png" id="20_uneq0"]
 [ext_resource type="Script" uid="uid://5xomfyh10p6o" path="res://Scripts/status_ui.gd" id="22_heo5b"]
 [ext_resource type="Texture2D" uid="uid://dqexpubwtwbf7" path="res://Assets/Sprites/VEGETOIDIDLE.PNG" id="25_q76yu"]
+[ext_resource type="Texture2D" uid="uid://d257sfmj0ywa6" path="res://Assets/Sprites/leaf.png" id="26_87yg3"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_s1fef"]
 animations = [{
@@ -260,7 +265,7 @@ tracks/14/path = NodePath("../BSoul:soulmode")
 tracks/14/interp = 1
 tracks/14/loop_wrap = true
 tracks/14/keys = {
-"times": PackedFloat32Array(0, 0.17, 0.56666666),
+"times": PackedFloat32Array(0, 0.17, 2.1666667),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
 "values": [0, 1, 0]
@@ -666,6 +671,86 @@ distance = 2.0
 normal = Vector2(-1, 0)
 distance = 2.0
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_qml45"]
+atlas = ExtResource("20_uneq0")
+region = Rect2(0, 0, 16, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fclva"]
+atlas = ExtResource("20_uneq0")
+region = Rect2(16, 0, 16, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_kc2oy"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qml45")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fclva")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="GDScript" id="GDScript_00odt"]
+script/source = "extends AnimatedSprite2D
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	visible = false
+"
+
+[sub_resource type="Animation" id="Animation_esgxo"]
+resource_name = "Flee"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(15, 31), Vector2(-60.13, 31)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_2fmef"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-60.13, 31)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_fdhga"]
+_data = {
+&"Flee": SubResource("Animation_esgxo"),
+&"RESET": SubResource("Animation_2fmef")
+}
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_heo5b"]
 size = Vector2(8, 8)
 
@@ -728,6 +813,14 @@ animations = [{
 "loop": 1,
 "name": &"Vegetoid",
 "speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("26_87yg3")
+}],
+"loop": 1,
+"name": &"none",
+"speed": 5.0
 }]
 
 [node name="Battle System" type="Node" unique_id=2143983227]
@@ -842,81 +935,145 @@ grow_vertical = 2
 [node name="CollisionShape2D" type="CollisionShape2D" parent="BHellBox/Right/StaticBody2D" unique_id=627684973]
 shape = SubResource("WorldBoundaryShape2D_0bmtm")
 
-[node name="FightMenu" type="Control" parent="BHellBox" unique_id=1948078288]
+[node name="FightSelectionMenu" type="Control" parent="BHellBox" unique_id=1948078288]
 visible = false
 anchors_preset = 0
 offset_right = 292.0
 offset_bottom = 66.0
 script = ExtResource("13_q76yu")
 
-[node name="Ene1" type="RichTextLabel" parent="BHellBox/FightMenu" unique_id=2128033509]
+[node name="Ene1" type="RichTextLabel" parent="BHellBox/FightSelectionMenu" unique_id=2128033509]
 layout_mode = 0
 offset_left = 25.0
 offset_top = 6.0
 offset_right = 154.0
 offset_bottom = 29.0
 theme_override_fonts/normal_font = ExtResource("12_mlbmr")
-text = "* Froggit"
+text = "* Placehold"
 scroll_active = false
 
-[node name="HPBAR" type="TextureProgressBar" parent="BHellBox/FightMenu/Ene1" unique_id=144045490]
+[node name="HPBAR" type="TextureProgressBar" parent="BHellBox/FightSelectionMenu/Ene1" unique_id=144045490]
 layout_mode = 0
-offset_left = 88.0
-offset_top = 5.77
-offset_right = 108.0
-offset_bottom = 12.77
-value = 70.0
+offset_left = 95.0
+offset_top = 5.23
+offset_right = 115.0
+offset_bottom = 12.230017
+value = 100.0
 texture_under = ExtResource("16_67hkl")
 texture_progress = ExtResource("16_67hkl")
 tint_under = Color(1, 0, 0, 1)
 tint_over = Color(0, 0, 0, 1)
 tint_progress = Color(0, 1, 0, 1)
 
-[node name="Ene2" type="RichTextLabel" parent="BHellBox/FightMenu" unique_id=1623205778]
+[node name="Ene2" type="RichTextLabel" parent="BHellBox/FightSelectionMenu" unique_id=1623205778]
 layout_mode = 0
 offset_left = 25.0
 offset_top = 22.0
 offset_right = 154.0
 offset_bottom = 45.00003
 theme_override_fonts/normal_font = ExtResource("12_mlbmr")
-text = "* Froggit"
+text = "* Placehold"
 scroll_active = false
 
-[node name="HPBAR" type="TextureProgressBar" parent="BHellBox/FightMenu/Ene2" unique_id=1725706986]
+[node name="HPBAR" type="TextureProgressBar" parent="BHellBox/FightSelectionMenu/Ene2" unique_id=1725706986]
 layout_mode = 0
-offset_left = 88.0
-offset_top = 5.77
-offset_right = 108.0
-offset_bottom = 12.77
-value = 70.0
+offset_left = 95.0
+offset_top = 5.23
+offset_right = 115.0
+offset_bottom = 12.230017
+value = 100.0
 texture_under = ExtResource("16_67hkl")
 texture_progress = ExtResource("16_67hkl")
 tint_under = Color(1, 0, 0, 1)
 tint_over = Color(0, 0, 0, 1)
 tint_progress = Color(0, 1, 0, 1)
 
-[node name="Ene3" type="RichTextLabel" parent="BHellBox/FightMenu" unique_id=1634558301]
+[node name="Ene3" type="RichTextLabel" parent="BHellBox/FightSelectionMenu" unique_id=1634558301]
 layout_mode = 0
 offset_left = 25.0
 offset_top = 38.0
 offset_right = 154.0
 offset_bottom = 61.000046
 theme_override_fonts/normal_font = ExtResource("12_mlbmr")
-text = "* Froggit"
+text = "* Placehold"
 scroll_active = false
 
-[node name="HPBAR" type="TextureProgressBar" parent="BHellBox/FightMenu/Ene3" unique_id=2107216570]
+[node name="HPBAR" type="TextureProgressBar" parent="BHellBox/FightSelectionMenu/Ene3" unique_id=2107216570]
 layout_mode = 0
-offset_left = 88.0
-offset_top = 5.77
-offset_right = 108.0
-offset_bottom = 12.77
-value = 70.0
+offset_left = 95.0
+offset_top = 5.23
+offset_right = 115.0
+offset_bottom = 12.230017
+value = 100.0
 texture_under = ExtResource("16_67hkl")
 texture_progress = ExtResource("16_67hkl")
 tint_under = Color(1, 0, 0, 1)
 tint_over = Color(0, 0, 0, 1)
 tint_progress = Color(0, 1, 0, 1)
+
+[node name="ActSelectionMenu" type="Control" parent="BHellBox" unique_id=1771042242]
+visible = false
+anchors_preset = 0
+offset_right = 292.0
+offset_bottom = 66.0
+script = ExtResource("16_40we0")
+
+[node name="Ene1" type="RichTextLabel" parent="BHellBox/ActSelectionMenu" unique_id=376411183]
+layout_mode = 0
+offset_left = 25.0
+offset_top = 6.0
+offset_right = 154.0
+offset_bottom = 29.0
+theme_override_fonts/normal_font = ExtResource("12_mlbmr")
+text = "* Placehold"
+scroll_active = false
+
+[node name="Ene2" type="RichTextLabel" parent="BHellBox/ActSelectionMenu" unique_id=1573879994]
+layout_mode = 0
+offset_left = 25.0
+offset_top = 22.0
+offset_right = 154.0
+offset_bottom = 45.00003
+theme_override_fonts/normal_font = ExtResource("12_mlbmr")
+text = "* Placehold"
+scroll_active = false
+
+[node name="Ene3" type="RichTextLabel" parent="BHellBox/ActSelectionMenu" unique_id=1085840144]
+layout_mode = 0
+offset_left = 25.0
+offset_top = 38.0
+offset_right = 154.0
+offset_bottom = 61.000046
+theme_override_fonts/normal_font = ExtResource("12_mlbmr")
+text = "* Placehold"
+scroll_active = false
+
+[node name="MercySelectionMenu" type="Control" parent="BHellBox" unique_id=351524879]
+visible = false
+anchors_preset = 0
+offset_right = 292.0
+offset_bottom = 66.0
+script = ExtResource("17_jdlsh")
+
+[node name="Spare" type="RichTextLabel" parent="BHellBox/MercySelectionMenu" unique_id=1259518299]
+layout_mode = 0
+offset_left = 25.0
+offset_top = 6.0
+offset_right = 154.0
+offset_bottom = 29.0
+theme_override_fonts/normal_font = ExtResource("12_mlbmr")
+text = "* Spare"
+scroll_active = false
+
+[node name="Run" type="RichTextLabel" parent="BHellBox/MercySelectionMenu" unique_id=905509779]
+layout_mode = 0
+offset_left = 25.0
+offset_top = 22.0
+offset_right = 154.0
+offset_bottom = 45.00003
+theme_override_fonts/normal_font = ExtResource("12_mlbmr")
+text = "* Run"
+scroll_active = false
 
 [node name="Text" type="RichTextLabel" parent="BHellBox" unique_id=804385110]
 visible = false
@@ -926,22 +1083,97 @@ offset_top = 7.0
 offset_right = 288.0
 offset_bottom = 60.0
 theme_override_fonts/normal_font = ExtResource("12_mlbmr")
-text = "* Hear me out what if gaster is the roaring knight?"
+bbcode_enabled = true
+text = "* [shake]Hear me out what if gaster is the roaring knight?"
 
 [node name="LetterTimer" type="Timer" parent="BHellBox/Text" unique_id=87893033]
 wait_time = 0.05
 
 [node name="MSoul" type="Control" parent="BHellBox" unique_id=1100277358]
 anchors_preset = 0
-offset_left = 57.0
-offset_top = -37.0
-offset_right = 57.0
-offset_bottom = -36.0
+offset_left = -149.0
+offset_top = -105.0
+offset_right = -149.0
+offset_bottom = -104.0
 metadata/_edit_group_ = true
 
 [node name="Soul" type="Sprite2D" parent="BHellBox/MSoul" unique_id=1750877144]
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("14_n0o2g")
+
+[node name="ItemSelectionMenu" type="Control" parent="BHellBox" unique_id=674620208]
+visible = false
+anchors_preset = 0
+offset_right = 292.0
+offset_bottom = 66.0
+script = ExtResource("19_e1h6d")
+
+[node name="item1" type="RichTextLabel" parent="BHellBox/ItemSelectionMenu" unique_id=763193509]
+layout_mode = 0
+offset_left = 25.0
+offset_top = 6.0
+offset_right = 154.0
+offset_bottom = 29.0
+theme_override_fonts/normal_font = ExtResource("12_mlbmr")
+text = "* MnstrCndy"
+scroll_active = false
+metadata/active = false
+
+[node name="item2" type="RichTextLabel" parent="BHellBox/ItemSelectionMenu" unique_id=2066656638]
+layout_mode = 0
+offset_left = 25.0
+offset_top = 22.0
+offset_right = 154.0
+offset_bottom = 45.00003
+theme_override_fonts/normal_font = ExtResource("12_mlbmr")
+text = "* MnstrCndy"
+scroll_active = false
+metadata/active = false
+
+[node name="item3" type="RichTextLabel" parent="BHellBox/ItemSelectionMenu" unique_id=436032320]
+layout_mode = 0
+offset_left = 139.0
+offset_top = 6.0
+offset_right = 268.0
+offset_bottom = 29.000046
+theme_override_fonts/normal_font = ExtResource("12_mlbmr")
+text = "* MnstrCndy"
+scroll_active = false
+metadata/active = false
+
+[node name="item4" type="RichTextLabel" parent="BHellBox/ItemSelectionMenu" unique_id=411077600]
+layout_mode = 0
+offset_left = 139.0
+offset_top = 22.0
+offset_right = 268.0
+offset_bottom = 45.00003
+theme_override_fonts/normal_font = ExtResource("12_mlbmr")
+text = "* MnstrCndy"
+scroll_active = false
+metadata/active = false
+
+[node name="page" type="RichTextLabel" parent="BHellBox/ItemSelectionMenu" unique_id=613408851]
+layout_mode = 0
+offset_left = 165.0
+offset_top = 41.0
+offset_right = 294.0
+offset_bottom = 64.00003
+theme_override_fonts/normal_font = ExtResource("12_mlbmr")
+text = "PAGE 1"
+scroll_active = false
+metadata/active = false
+
+[node name="SoulFlee" type="AnimatedSprite2D" parent="BHellBox" unique_id=2127031697]
+visible = false
+position = Vector2(-60.13, 31)
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_kc2oy")
+autoplay = "default"
+frame_progress = 0.57414323
+script = SubResource("GDScript_00odt")
+
+[node name="FleeAnimation" type="AnimationPlayer" parent="BHellBox/SoulFlee" unique_id=21525350]
+libraries/ = SubResource("AnimationLibrary_fdhga")
 
 [node name="StatusUI" type="Control" parent="." unique_id=391556456]
 layout_mode = 3
@@ -958,7 +1190,7 @@ offset_right = 426.0
 offset_bottom = 225.0
 theme_override_fonts/normal_font = ExtResource("12_mlbmr")
 theme_override_font_sizes/normal_font_size = 14
-text = "PAPYRU"
+text = "PLCHLD"
 fit_content = true
 
 [node name="PLRLOVE" type="RichTextLabel" parent="StatusUI" unique_id=1283653912]
@@ -969,7 +1201,7 @@ offset_right = 191.0
 offset_bottom = 225.0
 theme_override_fonts/normal_font = ExtResource("12_mlbmr")
 theme_override_font_sizes/normal_font_size = 14
-text = "LV: 0
+text = "LV: 
 "
 fit_content = true
 
@@ -981,7 +1213,7 @@ offset_right = 280.0
 offset_bottom = 225.0
 theme_override_fonts/normal_font = ExtResource("12_mlbmr")
 theme_override_font_sizes/normal_font_size = 14
-text = "20 / 20
+text = " / 
 "
 fit_content = true
 
@@ -1084,22 +1316,22 @@ offset_bottom = 40.0
 position = Vector2(230, 94.00001)
 scale = Vector2(0.75, 0.75)
 sprite_frames = SubResource("SpriteFrames_pe0rm")
-animation = &"Vegetoid"
-frame_progress = 0.9649107
+animation = &"none"
+autoplay = "none"
 
 [node name="Enemy2" type="AnimatedSprite2D" parent="Enemies" unique_id=216544889]
 position = Vector2(145.00002, 94)
 scale = Vector2(0.75, 0.75)
 sprite_frames = SubResource("SpriteFrames_pe0rm")
-animation = &"Vegetoid"
-frame_progress = 0.9649107
+animation = &"none"
+autoplay = "none"
 
 [node name="Enemy3" type="AnimatedSprite2D" parent="Enemies" unique_id=829091596]
 position = Vector2(315, 94)
 scale = Vector2(0.75, 0.75)
 sprite_frames = SubResource("SpriteFrames_pe0rm")
-animation = &"Vegetoid"
-frame_progress = 0.9649107
+animation = &"none"
+autoplay = "none"
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1464312271]
 z_index = -5

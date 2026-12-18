@@ -12,14 +12,15 @@ func _process(delta: float) -> void:
 		$"../../Buttons/Fight".frame = 1
 		var selectedbutton = buttons.get(index)
 		$"../MSoul".position = Vector2(selectedbutton.position.x-10,selectedbutton.position.y+9)
-		
+		print($"../MSoul".visible)
+		print($"../MSoul".position)
 		if Input.is_action_just_pressed("Down"):
 			if not index == maxindex:
 				index += 1
 				AudioHandler.snd_menumove.play()
 		elif Input.is_action_just_pressed("Up"):
 			if not index == 0:
-				index -=1
+				index -=1 
 				AudioHandler.snd_menumove.play()
 		elif Input.is_action_just_pressed("Back"):
 			canmoveindex = false
@@ -28,5 +29,6 @@ func _process(delta: float) -> void:
 			$"../../MSoul".visible = true
 			visible = false
 			$"../Text".visible = true
-	else:
-		$"../MSoul".visible = false
+			$"../Text".visible_characters = 0
+			$"../Text/LetterTimer".start()
+			

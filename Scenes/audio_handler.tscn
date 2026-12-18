@@ -24,7 +24,9 @@
 [ext_resource type="AudioStream" uid="uid://cgrdf2wdyoysd" path="res://Assets/Music/mus_options_fall.ogg" id="19_1mp5a"]
 [ext_resource type="AudioStream" uid="uid://baipn5dddcmg3" path="res://Assets/Sounds/SND_TXT1.wav" id="19_otbtp"]
 [ext_resource type="AudioStream" uid="uid://bhoe6qcidrw1x" path="res://Assets/Music/mus_options_summer.ogg" id="20_k8afl"]
+[ext_resource type="AudioStream" uid="uid://bvarw26qy2avs" path="res://Assets/Sounds/SND_TXT2.wav" id="20_x684v"]
 [ext_resource type="AudioStream" uid="uid://0w523frmy0vb" path="res://Assets/Music/mus_options_winter.ogg" id="21_1sj3s"]
+[ext_resource type="AudioStream" uid="uid://dfjc1puwlq13p" path="res://Assets/Sounds/snd_escaped.wav" id="21_kgit7"]
 [ext_resource type="AudioStream" uid="uid://dobn1a43ogjmv" path="res://Assets/Music/mus_battle1.ogg" id="23_6odp6"]
 [ext_resource type="AudioStream" uid="uid://dve555j3skw3v" path="res://Assets/Music/RUDEBUSTER.ogg" id="24_yjp8e"]
 [ext_resource type="AudioStream" uid="uid://b6jkebjs7eaei" path="res://Assets/Sounds/man.ogg" id="25_wo5nc"]
@@ -32,6 +34,7 @@
 [ext_resource type="AudioStream" uid="uid://bepo51vjnywoq" path="res://Assets/Music/mus_story.ogg" id="27_0eyr5"]
 [ext_resource type="AudioStream" uid="uid://cy5jvsk3a5wp" path="res://Assets/Music/mus_battle2.ogg" id="28_gtwmr"]
 [ext_resource type="AudioStream" uid="uid://byn6gc7q1tf63" path="res://Assets/Music/mus_amalgam.ogg" id="29_fc86s"]
+[ext_resource type="AudioStream" uid="uid://bnvcl480oujf4" path="res://Assets/Music/FreedomBreaker.ogg" id="33_damu3"]
 
 [node name="AudioHandler" type="Node2D" unique_id=2107132292]
 script = ExtResource("1_6y3po")
@@ -107,6 +110,12 @@ stream = ExtResource("16_mxah7")
 [node name="SndTxt1" type="AudioStreamPlayer" parent="Sounds" unique_id=1557012405]
 stream = ExtResource("19_otbtp")
 
+[node name="SndTxt2" type="AudioStreamPlayer" parent="Sounds" unique_id=281407485]
+stream = ExtResource("20_x684v")
+
+[node name="SndEscaped" type="AudioStreamPlayer" parent="Sounds" unique_id=376562955]
+stream = ExtResource("21_kgit7")
+
 [node name="Music" type="Node" parent="." unique_id=48025430]
 
 [node name="AudioAnotherhim" type="AudioStreamPlayer" parent="Music" unique_id=1231292703]
@@ -155,3 +164,8 @@ metadata/ThemeName = "Enemy Imminent"
 [node name="Polite Buster by Alice" type="AudioStreamPlayer" parent="BattleThemes" unique_id=57273300]
 stream = ExtResource("24_yjp8e")
 metadata/ThemeName = "Polite Buster"
+
+[node name="FreedomBreaker" type="AudioStreamPlayer" parent="BattleThemes" unique_id=492660782]
+stream = ExtResource("33_damu3")
+pitch_scale = 0.99
+metadata/ThemeName = "Freedom Breaker"

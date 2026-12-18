@@ -31,6 +31,11 @@ extends Node
 @onready var man: AudioStreamPlayer = $Music/Man
 @onready var snd_txt_1: AudioStreamPlayer = $Sounds/SndTxt1
 @onready var mus_story: AudioStreamPlayer = $Music/MusStory
+@onready var snd_escaped: AudioStreamPlayer = $Sounds/SndEscaped
+@onready var snd_txt_2: AudioStreamPlayer = $Sounds/SndTxt2
+
+
+
 
 var time = Time.get_datetime_dict_from_system()
 var mnth = time["month"]

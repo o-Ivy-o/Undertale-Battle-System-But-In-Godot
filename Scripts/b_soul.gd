@@ -8,6 +8,8 @@ var invincible = false
 
 
 func _process(delta: float) -> void:
+	if hp > Data.maxhp.get(Global.PlayerLove):
+		hp = Data.maxhp.get(Global.PlayerLove)
 	match soulmode:
 		0: #red
 			$Soul.animation = "Red"

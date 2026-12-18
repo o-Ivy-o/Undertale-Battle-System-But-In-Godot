@@ -33,15 +33,42 @@ func _process(delta: float) -> void:
 				AudioHandler.snd_menumove.play()
 			else:
 				buttonindex = maxbuttonindex
-				$"..".startbhell()
 				AudioHandler.snd_menumove.play()
 				
 		if Input.is_action_just_pressed("Accept"):
-			match buttonindex:
+			get_tree().create_timer(.1).timeout.connect(switch)
+
+func switch():
+	match buttonindex:
 				0:
 					AudioHandler.snd_select.play()
 					canmoveindex = false
-					$"../BHellBox/FightMenu".visible = true
+					$"../BHellBox/FightSelectionMenu".visible = true
 					$"../BHellBox/Text".visible = false
 					$"../MSoul".visible = false
-					$"../BHellBox/FightMenu".canmoveindex = true
+					$"../BHellBox/FightSelectionMenu".canmoveindex = true
+					$"../BHellBox/MSoul".visible = true
+				1:
+					AudioHandler.snd_select.play()
+					canmoveindex = false
+					$"../BHellBox/ActSelectionMenu".visible = true
+					$"../BHellBox/Text".visible = false
+					$"../MSoul".visible = false
+					$"../BHellBox/ActSelectionMenu".canmoveindex = true
+					$"../BHellBox/MSoul".visible = true
+				2:
+					AudioHandler.snd_select.play()
+					canmoveindex = false
+					$"../BHellBox/ItemSelectionMenu".visible = true
+					$"../BHellBox/Text".visible = false
+					$"../MSoul".visible = false
+					$"../BHellBox/ItemSelectionMenu".canmoveindex = true
+					$"../BHellBox/MSoul".visible = true
+				3:
+					AudioHandler.snd_select.play()
+					canmoveindex = false
+					$"../BHellBox/MercySelectionMenu".visible = true
+					$"../BHellBox/Text".visible = false
+					$"../MSoul".visible = false
+					$"../BHellBox/MercySelectionMenu".canmoveindex = true
+					$"../BHellBox/MSoul".visible = true
