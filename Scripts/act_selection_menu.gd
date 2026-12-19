@@ -6,7 +6,6 @@ var maxindex = 2 #placeholder number for checking enemy amount later
 @onready var buttons : Array = get_children()
 
 func _process(delta: float) -> void:
-	print(buttons)
 	if canmoveindex:
 		$"../MSoul".visible = true
 		$"../../Buttons/Act".frame = 1

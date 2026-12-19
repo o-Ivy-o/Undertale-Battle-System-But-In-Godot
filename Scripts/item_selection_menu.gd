@@ -9,7 +9,6 @@ var index = 0
 @export var caninteract : bool = false
 
 func _process(_delta: float) -> void:
-	print(buttons)
 	if canmoveindex:
 		maxindex = Global.Inventory.size()-1
 		$"../MSoul".visible = true
@@ -39,8 +38,6 @@ func _process(_delta: float) -> void:
 					else:
 						buttons.get(x).text = ""
 		$"../MSoul".position = Vector2(selectedbutton.position.x-10,selectedbutton.position.y+9)
-		print($"../MSoul".visible)
-		print($"../MSoul".position)
 		$page.text = "PAGE "+str(page+1)
 		if Input.is_action_just_pressed("Down"):
 			if index != maxindex and index != 3:
@@ -71,7 +68,6 @@ func _process(_delta: float) -> void:
 		elif Input.is_action_just_pressed("Accept"):
 			Global.Inventory.remove_at(index)
 			#Global.Inventory.push_back(maxindex)
-			print(Global.Inventory)
 			visible = false
 			$"../MSoul".visible = false
 			$"../../BSoul".hp += 22

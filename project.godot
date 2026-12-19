@@ -41,6 +41,14 @@ window/size/maximize_disabled=true
 window/stretch/mode="canvas_items"
 window/vsync/vsync_mode=0
 
+[file_customization]
+
+folder_colors={
+"res://Assets/": "teal",
+"res://Scenes/": "orange",
+"res://Scripts/": "red"
+}
+
 [input]
 
 fullscreen={

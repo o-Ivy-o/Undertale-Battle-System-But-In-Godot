@@ -6,7 +6,6 @@ var index = 0
 @onready var buttons : Array = get_children()
 
 func _process(delta: float) -> void:
-	print(buttons)
 	if canmoveindex:
 		$"../MSoul".visible = true
 		$"../../Buttons/Mercy".frame = 1
