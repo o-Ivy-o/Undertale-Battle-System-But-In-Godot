@@ -3,6 +3,8 @@ extends Node
 @onready var BattleThemes : Array = $BattleThemes.get_children()
 @onready var selectedBattleTheme : AudioStreamPlayer
 @onready var mus_harpnoise: AudioStreamPlayer = $Sounds/MusHarpnoise
+@onready var snd_damage: AudioStreamPlayer2D = $Sounds/SndDamage
+@onready var snd_slash: AudioStreamPlayer = $Sounds/SndSlash
 
 @onready var snd_txtivy: AudioStreamPlayer = $Sounds/SndTxtivy
 @onready var snd_break_1: AudioStreamPlayer2D = $Sounds/SndBreak1

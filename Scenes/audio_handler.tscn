@@ -27,6 +27,7 @@
 [ext_resource type="AudioStream" uid="uid://bvarw26qy2avs" path="res://Assets/Sounds/SND_TXT2.wav" id="20_x684v"]
 [ext_resource type="AudioStream" uid="uid://0w523frmy0vb" path="res://Assets/Music/mus_options_winter.ogg" id="21_1sj3s"]
 [ext_resource type="AudioStream" uid="uid://dfjc1puwlq13p" path="res://Assets/Sounds/snd_escaped.wav" id="21_kgit7"]
+[ext_resource type="AudioStream" uid="uid://2vrklsqpf4n7" path="res://Assets/Sounds/snd_slash.wav" id="22_kgit7"]
 [ext_resource type="AudioStream" uid="uid://dobn1a43ogjmv" path="res://Assets/Music/mus_battle1.ogg" id="23_6odp6"]
 [ext_resource type="AudioStream" uid="uid://dve555j3skw3v" path="res://Assets/Music/RUDEBUSTER.ogg" id="24_yjp8e"]
 [ext_resource type="AudioStream" uid="uid://b6jkebjs7eaei" path="res://Assets/Sounds/man.ogg" id="25_wo5nc"]
@@ -115,6 +116,9 @@ stream = ExtResource("20_x684v")
 
 [node name="SndEscaped" type="AudioStreamPlayer" parent="Sounds" unique_id=376562955]
 stream = ExtResource("21_kgit7")
+
+[node name="SndSlash" type="AudioStreamPlayer" parent="Sounds" unique_id=292252599]
+stream = ExtResource("22_kgit7")
 
 [node name="Music" type="Node" parent="." unique_id=48025430]
 

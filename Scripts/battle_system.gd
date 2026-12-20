@@ -8,7 +8,7 @@ var inbhell : bool = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	battlemessag("If your Fun value reaches 66 maybe something weird happens?!")
+	battlemessag("[color=red]Another Enemy. You know what to do.")
 	for i in $Bullets.get_children():
 		i.visible = false
 	await get_tree().create_timer(.1).timeout
