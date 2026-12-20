@@ -11,4 +11,4 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	$"RichTextLabel".text = "Fun: "+str(Global.Fun)
+	$"RichTextLabel".text = "[wave amp=45][pulse]Fun: "+str(Global.Fun)

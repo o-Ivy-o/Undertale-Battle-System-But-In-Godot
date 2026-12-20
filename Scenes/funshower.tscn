@@ -21,4 +21,5 @@ offset_top = 19.0
 offset_right = 220.0
 offset_bottom = 59.0
 theme_override_fonts/normal_font = ExtResource("1_o08e6")
-text = "Fun:"
+bbcode_enabled = true
+text = "[wave][color=gray][p]Fun:"

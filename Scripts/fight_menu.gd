@@ -11,8 +11,6 @@ func _process(delta: float) -> void:
 		$"../../Buttons/Fight".frame = 1
 		var selectedbutton = buttons.get(index)
 		$"../MSoul".position = Vector2(selectedbutton.position.x-10,selectedbutton.position.y+9)
-		print($"../MSoul".visible)
-		print($"../MSoul".position)
 		if Input.is_action_just_pressed("Down"):
 			if not index == maxindex:
 				index += 1
@@ -31,6 +29,7 @@ func _process(delta: float) -> void:
 			$"../Text".visible_characters = 0
 			$"../Text/LetterTimer".start()
 		elif Input.is_action_just_pressed("Accept"):
+			$"../AttackMenu".target = index
 			canmoveindex = false
 			$"../MSoul".visible = false
 			visible = false

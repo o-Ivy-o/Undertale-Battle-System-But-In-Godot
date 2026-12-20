@@ -2,6 +2,7 @@ extends Control
 
 @export var canmoveindex = false
 var index = 0
+var showtext = false
 @export var maxindex = Global.Inventory.size() -1
 @export var page = 0
 @onready var buttons : Array = get_children()
@@ -66,6 +67,7 @@ func _process(_delta: float) -> void:
 			$"../Text".visible_characters = 0
 			$"../Text/LetterTimer".start()
 		elif Input.is_action_just_pressed("Accept"):
+			$"../Text".text = "* You ate the "+str(Global.Inventory.get(index))+".\n* You healed 22 HP."
 			Global.Inventory.remove_at(index)
 			#Global.Inventory.push_back(maxindex)
 			visible = false
@@ -74,7 +76,15 @@ func _process(_delta: float) -> void:
 			AudioHandler.snd_power.play()
 			canmoveindex = false
 			caninteract = false
-			$"../..".startbhell()
+			$"../Text".visible = true
+			$"../Text".visible_characters = 0
+			$"../Text/LetterTimer".start()
+			await get_tree().create_timer(.2).timeout
+			showtext = true
 	else:
 		index = 0
 		page = 0
+	if showtext:
+		if Input.is_action_just_pressed("Accept"):
+			showtext = false
+			$"../..".startbhell()

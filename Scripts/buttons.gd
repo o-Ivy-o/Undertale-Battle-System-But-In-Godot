@@ -58,12 +58,13 @@ func switch():
 					$"../BHellBox/MSoul".visible = true
 				2:
 					AudioHandler.snd_select.play()
-					canmoveindex = false
-					$"../BHellBox/ItemSelectionMenu".visible = true
-					$"../BHellBox/Text".visible = false
-					$"../MSoul".visible = false
-					$"../BHellBox/ItemSelectionMenu".canmoveindex = true
-					$"../BHellBox/MSoul".visible = true
+					if Global.Inventory.size() > 0:
+						canmoveindex = false
+						$"../BHellBox/ItemSelectionMenu".visible = true
+						$"../BHellBox/Text".visible = false
+						$"../MSoul".visible = false
+						$"../BHellBox/ItemSelectionMenu".canmoveindex = true
+						$"../BHellBox/MSoul".visible = true
 				3:
 					AudioHandler.snd_select.play()
 					canmoveindex = false
