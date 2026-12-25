@@ -17,7 +17,6 @@ func test():
 	typequeue = [0,1,0,0] #0 is text 1 is question
 	textqueue = ["Hello!","How are you?","Thats Nice","That sucks."]
 	choicequeue = ["Good","Bad"] #index 0 and 1 and so on are ALWAYS for 1 page 
-	print(typequeue,textqueue,choicequeue)
 	showdialogue(typequeue,textqueue,choicequeue)
 
 # Called when the node enters the scene tree for the first time.
@@ -34,7 +33,6 @@ func showdialogue(type: Array,text: Array,choice:Array):
 	textqueue = text #stores the text that will be displayer on each page
 	choicequeue = choice #first choice redirects index by 1 and second by 2
 	maxpage = typequeue.size() -1
-	print(maxpage)
 	$Box/Text.text = "* "+textqueue.get(0)
 	if typequeue.get(0) == 1:
 		ischoice = true
@@ -42,7 +40,6 @@ func showdialogue(type: Array,text: Array,choice:Array):
 	$Box/Text/TypeTimer.start()
 
 func _on_type_timer_timeout() -> void:
-	print()
 	if $Box/Text.visible_ratio != 1:
 		$Box/Text.visible_characters += 1
 		AudioHandler.snd_txt_1.pitch_scale = randi_range(0.90,1.10)
@@ -63,68 +60,14 @@ func _process(delta: float) -> void:
 	
 	if $Box/Text.visible_ratio == 1 and showsdialogue:
 		if Input.is_action_just_pressed("Accept"):
-			if skipnextpage == true:
-				page+=1
-				skipnextpage = false
-			if page == maxpage and not ischoice:
-				visible = false
-				if Global.Player:
-					Global.Player.canmove = true
-				showsdialogue = false
-				$Box/Text.visible_characters = 0
-				$Box/Text.visible_ratio = 0
-				page = 0
-				choiceindex = 0
-			elif page != maxpage and not ischoice:
-				$Box/Text.visible_characters = 0
-				$Box/Text.visible_ratio = 0
-				page += 1
-				$Box/Text.text = "* "+textqueue.get(page)
-				if typequeue.get(page) == 1:
-					ischoice = true
-				else:
-					ischoice = false
-					$Box/Text/Choice1.visible = false
-					$Box/Text/Choice2.visible = false
-					$Box/Text/Soul.visible = false
-					index = 0
-				$Box/Text/TypeTimer.start()
-			elif ischoice and page!=maxpage and canmoveindex:
-				choiceindex+=2
-				match index:
-					0:
-						$Box/Text.visible_characters = 0
-						page+=1
-						$Box/Text.text = "* "+textqueue.get(page)
-						if typequeue.get(page) == 1:
-							ischoice = true
-						else:
-							ischoice = false
-							$Box/Text/Choice1.visible = false
-							$Box/Text/Choice2.visible = false
-							$Box/Text/Soul.visible = false
-							index = 0
-						$Box/Text/TypeTimer.start()
-						skipnextpage = true
-						canmoveindex = false
-					1:
-						$Box/Text.visible_characters = 0
-						page+=2
-						$Box/Text.text = "* "+textqueue.get(page)
-						if typequeue.get(page) == 1:
-							ischoice = true
-						else:
-							ischoice = false
-							$Box/Text/Choice1.visible = false
-							$Box/Text/Choice2.visible = false
-							$Box/Text/Soul.visible = false
-							index = 0
-						$Box/Text/TypeTimer.start()
-						canmoveindex = false
-
+			nextp()
 	if $Box/Text.visible_ratio != 1 and showsdialogue:
 		if Input.is_action_just_pressed("Back"):
-			$Box/Text.visible_characters = -1
+			skipt()
+		if Input.is_action_pressed("ConfirmName"):
+			skipt()
+			await get_tree().create_timer(.1).timeout
+			nextp()
 	if ischoice and $Box/Text.visible_ratio == 1:
 		$Box/Text/Choice1.visible = true
 		$Box/Text/Choice1.text = choicequeue.get(choiceindex)
@@ -142,3 +85,66 @@ func _process(delta: float) -> void:
 	elif Input.is_action_just_pressed("Right"):
 		if canmoveindex and index != 1:
 			index +=1
+
+func nextp():
+	if skipnextpage == true:
+		page+=1
+		skipnextpage = false
+	if page == maxpage and not ischoice:
+		visible = false
+		if Global.Player:
+			Global.Player.canmove = true
+		showsdialogue = false
+		$Box/Text.visible_characters = 0
+		$Box/Text.visible_ratio = 0
+		page = 0
+		choiceindex = 0
+	elif page != maxpage and not ischoice:
+		$Box/Text.visible_characters = 0
+		$Box/Text.visible_ratio = 0
+		page += 1
+		$Box/Text.text = "* "+textqueue.get(page)
+		if typequeue.get(page) == 1:
+			ischoice = true
+		else:
+			ischoice = false
+			$Box/Text/Choice1.visible = false
+			$Box/Text/Choice2.visible = false
+			$Box/Text/Soul.visible = false
+			index = 0
+		$Box/Text/TypeTimer.start()
+	elif ischoice and page!=maxpage and canmoveindex:
+		choiceindex+=2
+		match index:
+			0:
+				$Box/Text.visible_characters = 0
+				page+=1
+				$Box/Text.text = "* "+textqueue.get(page)
+				if typequeue.get(page) == 1:
+					ischoice = true
+				else:
+					ischoice = false
+					$Box/Text/Choice1.visible = false
+					$Box/Text/Choice2.visible = false
+					$Box/Text/Soul.visible = false
+					index = 0
+				$Box/Text/TypeTimer.start()
+				skipnextpage = true
+				canmoveindex = false
+			1:
+				$Box/Text.visible_characters = 0
+				page+=2
+				$Box/Text.text = "* "+textqueue.get(page)
+				if typequeue.get(page) == 1:
+					ischoice = true
+				else:
+					ischoice = false
+					$Box/Text/Choice1.visible = false
+					$Box/Text/Choice2.visible = false
+					$Box/Text/Soul.visible = false
+					index = 0
+				$Box/Text/TypeTimer.start()
+				canmoveindex = false
+
+func skipt():
+	$Box/Text.visible_characters = -1

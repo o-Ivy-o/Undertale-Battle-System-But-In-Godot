@@ -1,0 +1,278 @@
+[gd_scene format=3 uid="uid://sowlt86nssfj"]
+
+[ext_resource type="PackedScene" uid="uid://ct7163kke0s6c" path="res://Scenes/Border.tscn" id="1_3sgx6"]
+[ext_resource type="Script" uid="uid://b78nyica6f8jw" path="res://Scripts/status_menu.gd" id="1_h5s2t"]
+[ext_resource type="Texture2D" uid="uid://dfq1h6iwfwxcy" path="res://Assets/Sprites/DialogueBox.png" id="2_h5s2t"]
+[ext_resource type="FontFile" uid="uid://bfcv1dehw42d3" path="res://Assets/Fonts/DeterminationMonoWebRegular-Z5oq.ttf" id="3_a5u5f"]
+[ext_resource type="Script" uid="uid://b658ned7mk1ps" path="res://Scripts/statusmenubuttons.gd" id="4_h5s2t"]
+[ext_resource type="Texture2D" uid="uid://bcnn3p3n2gbo6" path="res://Assets/Sprites/Soul.png" id="4_hmt60"]
+[ext_resource type="Script" uid="uid://hnjpyvbaguc8" path="res://Scripts/stat.gd" id="6_hmt60"]
+
+[node name="StatusMenu" type="Control" unique_id=2086080558]
+z_index = 1
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_h5s2t")
+
+[node name="Status" type="NinePatchRect" parent="." unique_id=2088196361]
+layout_mode = 0
+offset_left = 97.0
+offset_top = 46.0
+offset_right = 149.0
+offset_bottom = 92.0
+texture = ExtResource("2_h5s2t")
+patch_margin_left = 2
+patch_margin_top = 2
+patch_margin_right = 2
+patch_margin_bottom = 2
+
+[node name="Name" type="RichTextLabel" parent="Status" unique_id=1956763399]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 2.0
+offset_right = 56.0
+offset_bottom = 21.0
+theme_override_fonts/normal_font = ExtResource("3_a5u5f")
+bbcode_enabled = true
+text = "Ivy"
+scroll_active = false
+
+[node name="Love" type="RichTextLabel" parent="Status" unique_id=1352981919]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 18.0
+offset_right = 56.0
+offset_bottom = 30.0
+theme_override_fonts/normal_font = ExtResource("3_a5u5f")
+theme_override_font_sizes/normal_font_size = 9
+bbcode_enabled = true
+text = "LV <Null>"
+scroll_active = false
+
+[node name="Hp" type="RichTextLabel" parent="Status" unique_id=2137243525]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 25.0
+offset_right = 56.0
+offset_bottom = 37.0
+theme_override_fonts/normal_font = ExtResource("3_a5u5f")
+theme_override_font_sizes/normal_font_size = 9
+bbcode_enabled = true
+text = "HP <Null>/<Null>"
+scroll_active = false
+
+[node name="gold" type="RichTextLabel" parent="Status" unique_id=217617264]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 32.0
+offset_right = 56.0
+offset_bottom = 44.0
+theme_override_fonts/normal_font = ExtResource("3_a5u5f")
+theme_override_font_sizes/normal_font_size = 9
+bbcode_enabled = true
+text = "G: <Null>"
+scroll_active = false
+
+[node name="Selection" type="NinePatchRect" parent="." unique_id=105071534]
+layout_mode = 0
+offset_left = 97.0
+offset_top = 95.0
+offset_right = 149.0
+offset_bottom = 144.0
+texture = ExtResource("2_h5s2t")
+patch_margin_left = 2
+patch_margin_top = 2
+patch_margin_right = 2
+patch_margin_bottom = 2
+
+[node name="Buttons" type="Control" parent="Selection" unique_id=68714607]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("4_h5s2t")
+
+[node name="item" type="RichTextLabel" parent="Selection/Buttons" unique_id=56925383]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 4.0
+offset_right = 70.0
+offset_bottom = 23.0
+scale = Vector2(0.75, 0.75)
+theme_override_fonts/normal_font = ExtResource("3_a5u5f")
+bbcode_enabled = true
+text = "ITEM"
+scroll_active = false
+
+[node name="stat" type="RichTextLabel" parent="Selection/Buttons" unique_id=403486140]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 17.0
+offset_right = 70.0
+offset_bottom = 36.0
+scale = Vector2(0.75, 0.75)
+theme_override_fonts/normal_font = ExtResource("3_a5u5f")
+bbcode_enabled = true
+text = "STAT"
+scroll_active = false
+
+[node name="cell" type="RichTextLabel" parent="Selection/Buttons" unique_id=492864089]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 30.0
+offset_right = 70.0
+offset_bottom = 49.0
+scale = Vector2(0.75, 0.75)
+theme_override_fonts/normal_font = ExtResource("3_a5u5f")
+bbcode_enabled = true
+text = "CELL"
+scroll_active = false
+
+[node name="Soul" type="Sprite2D" parent="Selection" unique_id=863459088]
+position = Vector2(9, 10)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_hmt60")
+
+[node name="Menus" type="Control" parent="Selection" unique_id=250995731]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="STAT" type="NinePatchRect" parent="Selection/Menus" unique_id=1415711021]
+visible = false
+layout_mode = 0
+offset_left = 57.0
+offset_top = -49.0
+offset_right = 200.0
+offset_bottom = 105.0
+texture = ExtResource("2_h5s2t")
+patch_margin_left = 2
+patch_margin_top = 2
+patch_margin_right = 2
+patch_margin_bottom = 2
+script = ExtResource("6_hmt60")
+
+[node name="Name" type="RichTextLabel" parent="Selection/Menus/STAT" unique_id=1979551778]
+layout_mode = 0
+offset_left = 9.0
+offset_top = 11.0
+offset_right = 61.0
+offset_bottom = 27.0
+theme_override_fonts/normal_font = ExtResource("3_a5u5f")
+theme_override_font_sizes/normal_font_size = 12
+bbcode_enabled = true
+text = "\"Ivy\""
+scroll_active = false
+
+[node name="love" type="RichTextLabel" parent="Selection/Menus/STAT" unique_id=1550709648]
+layout_mode = 0
+offset_left = 9.0
+offset_top = 32.0
+offset_right = 61.0
+offset_bottom = 48.0
+theme_override_fonts/normal_font = ExtResource("3_a5u5f")
+theme_override_font_sizes/normal_font_size = 10
+bbcode_enabled = true
+text = "LV <Null>"
+scroll_active = false
+
+[node name="hp" type="RichTextLabel" parent="Selection/Menus/STAT" unique_id=2070134020]
+layout_mode = 0
+offset_left = 9.0
+offset_top = 42.0
+offset_right = 118.0
+offset_bottom = 58.0
+theme_override_fonts/normal_font = ExtResource("3_a5u5f")
+theme_override_font_sizes/normal_font_size = 10
+bbcode_enabled = true
+text = "HP <Null> / <Null>"
+scroll_active = false
+
+[node name="at" type="RichTextLabel" parent="Selection/Menus/STAT" unique_id=1893750732]
+layout_mode = 0
+offset_left = 9.0
+offset_top = 74.0
+offset_right = 95.0
+offset_bottom = 90.0
+theme_override_fonts/normal_font = ExtResource("3_a5u5f")
+theme_override_font_sizes/normal_font_size = 10
+bbcode_enabled = true
+text = "AT 2(<Null>)"
+scroll_active = false
+
+[node name="df" type="RichTextLabel" parent="Selection/Menus/STAT" unique_id=2080777369]
+layout_mode = 0
+offset_left = 9.0
+offset_top = 83.0
+offset_right = 75.0
+offset_bottom = 99.0
+theme_override_fonts/normal_font = ExtResource("3_a5u5f")
+theme_override_font_sizes/normal_font_size = 10
+bbcode_enabled = true
+text = "DF 0(<Null>)"
+scroll_active = false
+
+[node name="exp" type="RichTextLabel" parent="Selection/Menus/STAT" unique_id=921163072]
+layout_mode = 0
+offset_left = 76.0
+offset_top = 74.0
+offset_right = 142.0
+offset_bottom = 90.0
+theme_override_fonts/normal_font = ExtResource("3_a5u5f")
+theme_override_font_sizes/normal_font_size = 10
+bbcode_enabled = true
+text = "EXP: <Null>"
+scroll_active = false
+
+[node name="next" type="RichTextLabel" parent="Selection/Menus/STAT" unique_id=1279872261]
+layout_mode = 0
+offset_left = 76.0
+offset_top = 83.0
+offset_right = 142.0
+offset_bottom = 99.0
+theme_override_fonts/normal_font = ExtResource("3_a5u5f")
+theme_override_font_sizes/normal_font_size = 10
+bbcode_enabled = true
+text = "NEXT: <Null>"
+scroll_active = false
+
+[node name="wpn" type="RichTextLabel" parent="Selection/Menus/STAT" unique_id=1539697555]
+layout_mode = 0
+offset_left = 9.0
+offset_top = 104.0
+offset_right = 90.0
+offset_bottom = 120.0
+theme_override_fonts/normal_font = ExtResource("3_a5u5f")
+theme_override_font_sizes/normal_font_size = 10
+bbcode_enabled = true
+text = "WEAPON: <Null>"
+scroll_active = false
+
+[node name="armr" type="RichTextLabel" parent="Selection/Menus/STAT" unique_id=933129506]
+layout_mode = 0
+offset_left = 9.0
+offset_top = 113.0
+offset_right = 90.0
+offset_bottom = 129.0
+theme_override_fonts/normal_font = ExtResource("3_a5u5f")
+theme_override_font_sizes/normal_font_size = 10
+bbcode_enabled = true
+text = "ARMOR: <Null>"
+scroll_active = false
+
+[node name="armr2" type="RichTextLabel" parent="Selection/Menus/STAT" unique_id=1980030897]
+layout_mode = 0
+offset_left = 9.0
+offset_top = 128.0
+offset_right = 90.0
+offset_bottom = 144.0
+theme_override_fonts/normal_font = ExtResource("3_a5u5f")
+theme_override_font_sizes/normal_font_size = 10
+bbcode_enabled = true
+text = "GOLD: <Null>"
+scroll_active = false
+
+[node name="Control" parent="." unique_id=2123590375 instance=ExtResource("1_3sgx6")]

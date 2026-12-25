@@ -948,6 +948,23 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c5uxi"]
+bg_color = Color(0.2509804, 0.2509804, 0.2509804, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0, 0, 0, 1)
+border_blend = true
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7aan5"]
+bg_color = Color(0, 1, 0, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_bottom = 1
+border_color = Color(0, 0, 0, 1)
+border_blend = true
+
 [node name="Battle System" type="Node" unique_id=2143983227]
 script = ExtResource("1_gsykg")
 
@@ -1466,6 +1483,7 @@ autoplay = "none"
 
 [node name="Slash" type="AnimatedSprite2D" parent="Enemies/Enemy1" unique_id=1554375630]
 visible = false
+position = Vector2(-2.0345053e-05, 0.33333334)
 sprite_frames = SubResource("SpriteFrames_nsmgw")
 animation = &"Knife"
 frame = 5
@@ -1473,15 +1491,27 @@ frame_progress = 1.0
 
 [node name="Damage" type="RichTextLabel" parent="Enemies/Enemy1" unique_id=1792863745]
 visible = false
-offset_left = -10.666676
-offset_top = 9.333324
-offset_right = 84.000015
-offset_bottom = 26.66666
+offset_left = -10.666696
+offset_top = 9.666657
+offset_right = 53.333305
+offset_bottom = 26.999992
 theme_override_colors/default_color = Color(1, 0, 0, 1)
 theme_override_fonts/normal_font = ExtResource("37_hsoir")
 bbcode_enabled = true
 text = "21"
 scroll_active = false
+
+[node name="Bar" type="ProgressBar" parent="Enemies/Enemy1" unique_id=1524691723]
+visible = false
+offset_left = -22.666687
+offset_top = 24.333324
+offset_right = 25.333313
+offset_bottom = 30.99998
+theme_override_styles/background = SubResource("StyleBoxFlat_c5uxi")
+theme_override_styles/fill = SubResource("StyleBoxFlat_7aan5")
+value = 100.0
+rounded = true
+show_percentage = false
 
 [node name="Enemy2" type="AnimatedSprite2D" parent="Enemies" unique_id=216544889]
 position = Vector2(145.00002, 94)
@@ -1492,6 +1522,7 @@ autoplay = "none"
 
 [node name="Slash" type="AnimatedSprite2D" parent="Enemies/Enemy2" unique_id=798242123]
 visible = false
+position = Vector2(-2.0345053e-05, 0.33333334)
 sprite_frames = SubResource("SpriteFrames_nsmgw")
 animation = &"Knife"
 frame = 5
@@ -1499,15 +1530,27 @@ frame_progress = 1.0
 
 [node name="Damage" type="RichTextLabel" parent="Enemies/Enemy2" unique_id=2066285881]
 visible = false
-offset_left = -10.666676
-offset_top = 9.333324
-offset_right = 84.000015
-offset_bottom = 26.66666
+offset_left = -10.666696
+offset_top = 9.666657
+offset_right = 83.99999
+offset_bottom = 26.999992
 theme_override_colors/default_color = Color(1, 0, 0, 1)
 theme_override_fonts/normal_font = ExtResource("37_hsoir")
 bbcode_enabled = true
 text = "21"
 scroll_active = false
+
+[node name="Bar" type="ProgressBar" parent="Enemies/Enemy2" unique_id=2027116681]
+visible = false
+offset_left = -22.666687
+offset_top = 24.333324
+offset_right = 25.333313
+offset_bottom = 30.99998
+theme_override_styles/background = SubResource("StyleBoxFlat_c5uxi")
+theme_override_styles/fill = SubResource("StyleBoxFlat_7aan5")
+value = 49.0
+rounded = true
+show_percentage = false
 
 [node name="Enemy3" type="AnimatedSprite2D" parent="Enemies" unique_id=829091596]
 position = Vector2(315, 94)
@@ -1519,6 +1562,7 @@ frame_progress = 0.8702567
 
 [node name="Slash" type="AnimatedSprite2D" parent="Enemies/Enemy3" unique_id=1209235500]
 visible = false
+position = Vector2(-2.0345053e-05, 0.33333334)
 sprite_frames = SubResource("SpriteFrames_nsmgw")
 animation = &"Knife"
 frame = 5
@@ -1526,15 +1570,27 @@ frame_progress = 1.0
 
 [node name="Damage" type="RichTextLabel" parent="Enemies/Enemy3" unique_id=1673032410]
 visible = false
-offset_left = -10.666676
-offset_top = 9.333324
-offset_right = 84.000015
-offset_bottom = 26.66666
+offset_left = -10.666696
+offset_top = 9.666657
+offset_right = 83.99999
+offset_bottom = 26.999992
 theme_override_colors/default_color = Color(1, 0, 0, 1)
 theme_override_fonts/normal_font = ExtResource("37_hsoir")
 bbcode_enabled = true
 text = "21"
 scroll_active = false
+
+[node name="Bar" type="ProgressBar" parent="Enemies/Enemy3" unique_id=1585986816]
+visible = false
+offset_left = -22.666687
+offset_top = 24.333324
+offset_right = 25.333313
+offset_bottom = 30.99998
+theme_override_styles/background = SubResource("StyleBoxFlat_c5uxi")
+theme_override_styles/fill = SubResource("StyleBoxFlat_7aan5")
+value = 49.0
+rounded = true
+show_percentage = false
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1464312271]
 z_index = -5
@@ -1544,6 +1600,9 @@ offset_right = 484.0
 offset_bottom = 271.0
 color = Color(0, 0, 0, 1)
 
+[node name="Timer" type="Timer" parent="." unique_id=2087383642]
+wait_time = 0.1
+
 [connection signal="timeout" from="BHellBox/Text/LetterTimer" to="." method="_on_letter_timer_timeout"]
 [connection signal="hit" from="Bullets/TestBullet" to="BSoul" method="_on_test_bullet_hit"]
 [connection signal="hit" from="Bullets/TestBullet2" to="BSoul" method="_on_test_bullet_hit"]
@@ -1552,3 +1611,4 @@ color = Color(0, 0, 0, 1)
 [connection signal="hit" from="Bullets/TestBullet5" to="BSoul" method="_on_test_bullet_hit"]
 [connection signal="hit" from="Bullets/TestBullet6" to="BSoul" method="_on_test_bullet_hit"]
 [connection signal="timeout" from="BSoul/InvincTimer" to="BSoul" method="_on_invinc_timer_timeout"]
+[connection signal="timeout" from="Timer" to="BHellBox/AttackMenu" method="_on_timer_timeout"]

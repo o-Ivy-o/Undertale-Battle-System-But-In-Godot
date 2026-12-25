@@ -5,6 +5,5 @@ extends Area2D
 @export var choice: Array[String]
 
 func _on_area_entered(area: Area2D) -> void:
-	print("enter")
 	if area.has_meta("interact"):
 		DialogueBox.showdialogue(type,text,choice)
