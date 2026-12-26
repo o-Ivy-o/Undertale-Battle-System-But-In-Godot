@@ -8,6 +8,65 @@
 [ext_resource type="Texture2D" uid="uid://bcnn3p3n2gbo6" path="res://Assets/Sprites/Soul.png" id="4_hmt60"]
 [ext_resource type="Script" uid="uid://hnjpyvbaguc8" path="res://Scripts/stat.gd" id="6_hmt60"]
 
+[sub_resource type="GDScript" id="GDScript_hmt60"]
+resource_name = "stat_itmmen"
+script/source = "extends NinePatchRect
+
+var active = false
+var canindex = false
+var canindex1 = false
+var index = 0
+var index1 = 0
+var mindex1 = 2
+var mindex = Global.Inventory.size()-1
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	if not active:
+		return
+	# Part 1 Item
+	var itms = $Slots.get_children()
+	var slctitm = itms.get(index)
+	mindex = Global.Inventory.size()-1
+	for i in itms.size():
+		print(i)
+		if i > mindex:
+			$Slots.get_children().get(i).text = \"\"
+		else:
+			$Slots.get_children().get(i).text = Global.Inventory.get(i)
+	if canindex:
+		$Soul.position = Vector2(slctitm.position.x -6,slctitm.position.y+ 6)
+	if Input.is_action_just_pressed(\"Down\") and canindex:
+		if index < mindex:
+			AudioHandler.snd_menumove.play()
+			index+=1
+	elif Input.is_action_just_pressed(\"Up\") and canindex:
+		if index > 0:
+			AudioHandler.snd_menumove.play()
+			index-=1
+	elif Input.is_action_just_pressed(\"Back\") and canindex:
+		active = false
+		index = 0
+		$\"../../Soul\".visible = true
+		$\"../../Buttons\".canindex = true
+		$\".\".visible = false
+		if Global.Player:
+			Global.Player.caninteract = true
+	elif Input.is_action_just_pressed(\"Accept\") and canindex:
+		AudioHandler.snd_select.play()
+		canindex = false
+		canindex1 = true
+	#--Part 2-- using discarding etc
+	if not canindex1:
+		return
+	#blergh
+"
+
 [node name="StatusMenu" type="Control" unique_id=2086080558]
 z_index = 1
 layout_mode = 3
@@ -38,7 +97,7 @@ offset_right = 56.0
 offset_bottom = 21.0
 theme_override_fonts/normal_font = ExtResource("3_a5u5f")
 bbcode_enabled = true
-text = "Ivy"
+text = "<Null>"
 scroll_active = false
 
 [node name="Love" type="RichTextLabel" parent="Status" unique_id=1352981919]
@@ -137,9 +196,171 @@ scale = Vector2(0.5, 0.5)
 texture = ExtResource("4_hmt60")
 
 [node name="Menus" type="Control" parent="Selection" unique_id=250995731]
+visible = false
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
+
+[node name="ITEM" type="NinePatchRect" parent="Selection/Menus" unique_id=2054265569]
+visible = false
+layout_mode = 0
+offset_left = 57.0
+offset_top = -49.0
+offset_right = 178.0
+offset_bottom = 91.0
+texture = ExtResource("2_h5s2t")
+patch_margin_left = 2
+patch_margin_top = 2
+patch_margin_right = 2
+patch_margin_bottom = 2
+script = SubResource("GDScript_hmt60")
+
+[node name="Slots" type="Control" parent="Selection/Menus/ITEM" unique_id=1444033352]
+anchors_preset = 0
+offset_right = 119.0
+offset_bottom = 110.0
+
+[node name="itm1" type="RichTextLabel" parent="Selection/Menus/ITEM/Slots" unique_id=1508763725]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 9.0
+offset_right = 119.0
+offset_bottom = 25.0
+theme_override_fonts/normal_font = ExtResource("3_a5u5f")
+theme_override_font_sizes/normal_font_size = 12
+bbcode_enabled = true
+text = "<Null>"
+scroll_active = false
+
+[node name="itm2" type="RichTextLabel" parent="Selection/Menus/ITEM/Slots" unique_id=1533680684]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 21.0
+offset_right = 119.0
+offset_bottom = 37.0
+theme_override_fonts/normal_font = ExtResource("3_a5u5f")
+theme_override_font_sizes/normal_font_size = 12
+bbcode_enabled = true
+text = "<Null>"
+scroll_active = false
+
+[node name="itm3" type="RichTextLabel" parent="Selection/Menus/ITEM/Slots" unique_id=905779062]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 33.0
+offset_right = 119.0
+offset_bottom = 49.0
+theme_override_fonts/normal_font = ExtResource("3_a5u5f")
+theme_override_font_sizes/normal_font_size = 12
+bbcode_enabled = true
+text = "<Null>"
+scroll_active = false
+
+[node name="itm4" type="RichTextLabel" parent="Selection/Menus/ITEM/Slots" unique_id=1443941092]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 45.0
+offset_right = 119.0
+offset_bottom = 61.0
+theme_override_fonts/normal_font = ExtResource("3_a5u5f")
+theme_override_font_sizes/normal_font_size = 12
+bbcode_enabled = true
+text = "<Null>"
+scroll_active = false
+
+[node name="itm5" type="RichTextLabel" parent="Selection/Menus/ITEM/Slots" unique_id=1789428463]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 57.0
+offset_right = 119.0
+offset_bottom = 73.0
+theme_override_fonts/normal_font = ExtResource("3_a5u5f")
+theme_override_font_sizes/normal_font_size = 12
+bbcode_enabled = true
+text = "<Null>"
+scroll_active = false
+
+[node name="itm6" type="RichTextLabel" parent="Selection/Menus/ITEM/Slots" unique_id=1148554136]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 69.0
+offset_right = 119.0
+offset_bottom = 85.0
+theme_override_fonts/normal_font = ExtResource("3_a5u5f")
+theme_override_font_sizes/normal_font_size = 12
+bbcode_enabled = true
+text = "<Null>"
+scroll_active = false
+
+[node name="itm7" type="RichTextLabel" parent="Selection/Menus/ITEM/Slots" unique_id=1012011946]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 81.0
+offset_right = 119.0
+offset_bottom = 97.0
+theme_override_fonts/normal_font = ExtResource("3_a5u5f")
+theme_override_font_sizes/normal_font_size = 12
+bbcode_enabled = true
+text = "<Null>"
+scroll_active = false
+
+[node name="itm8" type="RichTextLabel" parent="Selection/Menus/ITEM/Slots" unique_id=1687340883]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 93.0
+offset_right = 119.0
+offset_bottom = 109.0
+theme_override_fonts/normal_font = ExtResource("3_a5u5f")
+theme_override_font_sizes/normal_font_size = 12
+bbcode_enabled = true
+text = "<Null>"
+scroll_active = false
+
+[node name="Buttons" type="Control" parent="Selection/Menus/ITEM" unique_id=984934805]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="use" type="RichTextLabel" parent="Selection/Menus/ITEM/Buttons" unique_id=1321093572]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 120.0
+offset_right = 33.0
+offset_bottom = 136.0
+theme_override_fonts/normal_font = ExtResource("3_a5u5f")
+theme_override_font_sizes/normal_font_size = 12
+bbcode_enabled = true
+text = "USE"
+scroll_active = false
+
+[node name="info" type="RichTextLabel" parent="Selection/Menus/ITEM/Buttons" unique_id=1181707813]
+layout_mode = 0
+offset_left = 45.0
+offset_top = 120.0
+offset_right = 72.0
+offset_bottom = 136.0
+theme_override_fonts/normal_font = ExtResource("3_a5u5f")
+theme_override_font_sizes/normal_font_size = 12
+bbcode_enabled = true
+text = "INFO"
+scroll_active = false
+
+[node name="drop" type="RichTextLabel" parent="Selection/Menus/ITEM/Buttons" unique_id=1941426799]
+layout_mode = 0
+offset_left = 84.0
+offset_top = 120.0
+offset_right = 111.0
+offset_bottom = 136.0
+theme_override_fonts/normal_font = ExtResource("3_a5u5f")
+theme_override_font_sizes/normal_font_size = 12
+bbcode_enabled = true
+text = "DROP"
+scroll_active = false
+
+[node name="Soul" type="Sprite2D" parent="Selection/Menus/ITEM" unique_id=37308492]
+position = Vector2(9, 15)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_hmt60")
 
 [node name="STAT" type="NinePatchRect" parent="Selection/Menus" unique_id=1415711021]
 visible = false
@@ -164,7 +385,7 @@ offset_bottom = 27.0
 theme_override_fonts/normal_font = ExtResource("3_a5u5f")
 theme_override_font_sizes/normal_font_size = 12
 bbcode_enabled = true
-text = "\"Ivy\""
+text = "\"<Null>\""
 scroll_active = false
 
 [node name="love" type="RichTextLabel" parent="Selection/Menus/STAT" unique_id=1550709648]
@@ -263,7 +484,7 @@ bbcode_enabled = true
 text = "ARMOR: <Null>"
 scroll_active = false
 
-[node name="armr2" type="RichTextLabel" parent="Selection/Menus/STAT" unique_id=1980030897]
+[node name="gold" type="RichTextLabel" parent="Selection/Menus/STAT" unique_id=1980030897]
 layout_mode = 0
 offset_left = 9.0
 offset_top = 128.0

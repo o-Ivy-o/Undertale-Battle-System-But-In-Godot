@@ -169,7 +169,7 @@ func _process(_delta: float) -> void:
 		if chars > 0:
 			Name = Name.substr(0, Name.length() - 1)
 			$Name.text = Name
-	elif Input.is_action_just_pressed("ConfirmName") and cmi:
+	elif Input.is_action_just_pressed("Menu") and cmi:
 		if $Name.text not in ["","GASTER","ALPHYS","ASGORE","UNDYNE","SANS","TORIEL","FLOWEY","ASRIEL"]:
 			
 			$"../Soul".position = Vector2(239.96,202.88)

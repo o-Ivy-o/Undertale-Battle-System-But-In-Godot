@@ -10,6 +10,7 @@ var MaxBattleTheme : int = 0
 var MusicVol = 1
 var PlayerName : String = "CHARA"
 var PlayerLove : int = 1
+var PlayerGold : int = 0
 var SetName : bool = false
 var watchedintro : bool = false
 var Fun : int = 0
@@ -18,6 +19,11 @@ var Season : int #0 = summer 1 = fall 2 = winter
 var Inventory : Array[String] = ["C. Bun","C. Bun","C. Bun","C. Bun","C. Bun","C. Bun","C. Bun","C. Bun"]
 
 func _ready() -> void:
+	var lang = "automatic"
+	if lang == "automatic":
+		var preflang = OS.get_locale_language()
+		TranslationServer.set_locale(preflang)
+		print(TranslationServer.get_locale())
 	var screensize = DisplayServer.window_get_size()
 	DisplayServer.window_set_size(Vector2(screensize.x * 3.5,screensize.y * 3.5))
 	get_window().move_to_center()

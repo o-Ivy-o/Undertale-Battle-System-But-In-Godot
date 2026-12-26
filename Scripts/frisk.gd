@@ -61,16 +61,3 @@ func _physics_process(delta: float) -> void:
 		"right":
 			$InteractZone/CollisionShape2D.position = Vector2(15,7)
 			$InteractZone/CollisionShape2D.rotation_degrees = 90
-
-func _process(delta: float) -> void:
-	if not caninteract:
-		return
-	if Input.is_action_just_pressed("ConfirmName"):
-		if StatusMenu.visible == false:
-			StatusMenu.visible = true
-			StatusMenu.enablemoving()
-			canmove = false
-		elif StatusMenu.visible == true:
-			StatusMenu.visible = false
-			canmove = true
-			StatusMenu.disablemoveing()

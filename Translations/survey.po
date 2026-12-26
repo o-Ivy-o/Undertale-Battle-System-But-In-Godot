@@ -1,0 +1,138 @@
+# LANGUAGE translation for Undertale Battle System for the following files:
+# res://Scenes/survey_program.tscn
+#
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Language: de\n"
+"Project-Id-Version: Undertale Battle System\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8-bit\n"
+
+#: Scenes/survey_program.tscn
+msgid ""
+"   Excellent we shall now\n"
+"\t\t   BEGIN"
+msgstr "Gut wir können jetzt\n sBeginnen"
+
+#: Scenes/survey_program.tscn
+msgid "CHARA"
+msgstr ""
+
+#: Scenes/survey_program.tscn
+msgid "The true name."
+msgstr "Der Wahre Name."
+
+#: Scenes/survey_program.tscn
+msgid "A"
+msgstr ""
+
+#: Scenes/survey_program.tscn
+msgid "B"
+msgstr ""
+
+#: Scenes/survey_program.tscn
+msgid "C"
+msgstr ""
+
+#: Scenes/survey_program.tscn
+msgid "D"
+msgstr ""
+
+#: Scenes/survey_program.tscn
+msgid "E"
+msgstr ""
+
+#: Scenes/survey_program.tscn
+msgid "F"
+msgstr ""
+
+#: Scenes/survey_program.tscn
+msgid "G"
+msgstr ""
+
+#: Scenes/survey_program.tscn
+msgid "H"
+msgstr ""
+
+#: Scenes/survey_program.tscn
+msgid "I"
+msgstr ""
+
+#: Scenes/survey_program.tscn
+msgid "J"
+msgstr ""
+
+#: Scenes/survey_program.tscn
+msgid "K"
+msgstr ""
+
+#: Scenes/survey_program.tscn
+msgid "L"
+msgstr ""
+
+#: Scenes/survey_program.tscn
+msgid "M"
+msgstr ""
+
+#: Scenes/survey_program.tscn
+msgid "N"
+msgstr ""
+
+#: Scenes/survey_program.tscn
+msgid "O"
+msgstr ""
+
+#: Scenes/survey_program.tscn
+msgid "P"
+msgstr ""
+
+#: Scenes/survey_program.tscn
+msgid "Q"
+msgstr ""
+
+#: Scenes/survey_program.tscn
+msgid "R"
+msgstr ""
+
+#: Scenes/survey_program.tscn
+msgid "S"
+msgstr ""
+
+#: Scenes/survey_program.tscn
+msgid "T"
+msgstr ""
+
+#: Scenes/survey_program.tscn
+msgid "U"
+msgstr ""
+
+#: Scenes/survey_program.tscn
+msgid "V"
+msgstr ""
+
+#: Scenes/survey_program.tscn
+msgid "W"
+msgstr ""
+
+#: Scenes/survey_program.tscn
+msgid "X"
+msgstr ""
+
+#: Scenes/survey_program.tscn
+msgid "Y"
+msgstr ""
+
+#: Scenes/survey_program.tscn
+msgid "Z"
+msgstr ""
+
+#: Scenes/survey_program.tscn
+msgid ""
+"\tPress Z To Add a Letter.\n"
+"\tPress X To Remove a Letter.\n"
+"\tPress C To Confirm Name."
+msgstr ""

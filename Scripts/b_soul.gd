@@ -63,7 +63,7 @@ func _on_test_bullet_hit(body,b) -> void:
 		
 		AudioHandler.snd_hurt_1.play()
 		invincible = true
-		hp -= round(4 + HPmod - (Data.defs.get(Global.PlayerLove)/5))
+		hp -= round(3 + HPmod - (Data.defs.get(Global.PlayerLove)/5))
 		$InvincTimer.start()
 		$Soul.play()
 		#print("hit")

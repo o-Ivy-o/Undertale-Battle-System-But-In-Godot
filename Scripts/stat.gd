@@ -9,9 +9,15 @@ func _process(delta: float) -> void:
 	$Name.text = '"'+Global.PlayerName+'"'
 	$love.text = "LV "+str(Global.PlayerLove)
 	$hp.text = "HP "+str(Data.maxhp.get(Global.PlayerLove))+" / "+str(Data.maxhp.get(Global.PlayerLove))
-	$at.text = "AT "+str(Data.atks.get(Global.PlayerLove))+"(0)"
-	$df.text = "DF "+str(Data.defs.get(Global.PlayerLove))+"(0)"
+	$at.text = "AT "+str(Data.atks.get(Global.PlayerLove)-10)+"(0)"
+	$df.text = "DF "+str(Data.defs.get(Global.PlayerLove)-10)+"(0)"
+	$exp.text = "EXP: "+str(Data.neededxp.get(Global.PlayerLove-1))
+	$next.text = "NEXT: "+str(Data.neededxp.get(Global.PlayerLove))
+	$gold.text = "GOLD: "+str(Global.PlayerGold)
+	$wpn.text = "WEAPON: Stick"
+	$armr.text = "ARMOR: None"
 	if Input.is_action_just_pressed("Back"):
+		$"../../Soul".visible = true
 		$"../../Buttons".canindex = true
 		$".".visible = false
 		if Global.Player:

@@ -64,7 +64,7 @@ func _process(delta: float) -> void:
 	if $Box/Text.visible_ratio != 1 and showsdialogue:
 		if Input.is_action_just_pressed("Back"):
 			skipt()
-		if Input.is_action_pressed("ConfirmName"):
+		if Input.is_action_pressed("Menu"):
 			skipt()
 			await get_tree().create_timer(.1).timeout
 			nextp()

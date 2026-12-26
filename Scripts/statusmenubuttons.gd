@@ -20,15 +20,17 @@ func _process(delta: float) -> void:
 		if index > 0:
 			index-=1
 	elif Input.is_action_just_pressed("Accept"):
-		match index:
-			1:
-				$"../Menus/STAT".visible = true
-				canindex = false
-				Global.Player.caninteract = false
-				$"../Menus/STAT".active = true
-	elif Input.is_action_just_pressed("Back"):
-		$"../..".visible = false
+		AudioHandler.snd_select.play()
+		$"../Menus".visible = true
+		$"../Soul".visible = false
+		var mens = $"../Menus".get_children()
+		var tarmen = mens.get(index)
+		if index == 0:
+			await AudioHandler.snd_select.finished
+			$"../Menus/ITEM".canindex = true
+		$"../Menus".visible = true
+		tarmen.visible = true
+		tarmen.active = true
 		if Global.Player:
-			Global.Player.canmove = true
+			Global.Player.caninteract = false
 		canindex = false
-		

@@ -41,7 +41,7 @@ func endbhell():
 	await  $BHellBox/BulletHellAnimationPlayer.animation_finished
 	$MSoul.show()
 	$Buttons.canmoveindex = true
-	battlemessag("Blergh")
+	battlemessag(Data.acts["Check"]["text"])
 
 
 func battlemessag(text):

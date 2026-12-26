@@ -7,14 +7,35 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	if not visible:
-		return
+	if Input.is_action_just_pressed("Menu"):
+		match visible:
+			false:
+				visible = true
+				$Selection/Buttons.canindex = true
+				$Selection/Buttons.index = 0
+				if Global.Player:
+					Global.Player.canmove = false
+			true:
+				if $Selection/Buttons.canindex:
+					for i in $Selection/Menus.get_children():
+						$Selection/Menus.visible = false
+						i.visible = false
+						i.active = false
+					visible = false
+					$Selection/Buttons.canindex = false
+					if Global.Player:
+						Global.Player.canmove = true
+				
 	$Status/Name.text = Global.PlayerName
 	$Status/Love.text = "LV "+str(Global.PlayerLove)
+	$Status/gold.text = "G   "+str(Global.PlayerGold)
 	$Status/Hp.text = "HP "+str(Data.maxhp.get(Global.PlayerLove))+"/"+str(Data.maxhp.get(Global.PlayerLove))
-
-func enablemoving():
-	$Selection/Buttons.canindex = true
-
-func disablemoveing():
-	$Selection/Buttons.canindex = false
+	if Input.is_action_just_pressed("Back") and visible and $Selection/Buttons.canindex:
+		for i in $Selection/Menus.get_children():
+			$Selection/Menus.visible = false
+			i.visible = false
+			i.active = false
+		visible = false
+		$Selection/Buttons.canindex = false
+		if Global.Player:
+			Global.Player.canmove = true
